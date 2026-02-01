@@ -1,0 +1,90 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - link "K Bio" [ref=e4] [cursor=pointer]:
+        - /url: /
+        - text: K
+        - generic [ref=e5]: Bio
+      - generic [ref=e6]:
+        - link "Features" [ref=e7] [cursor=pointer]:
+          - /url: /features
+        - link "Login" [ref=e8] [cursor=pointer]:
+          - /url: /login
+        - link "Get Started" [ref=e9] [cursor=pointer]:
+          - /url: /signup
+  - main [ref=e10]:
+    - generic [ref=e11]:
+      - generic [ref=e12]:
+        - heading "Live Fraud Detection Simulation" [level=1] [ref=e13]
+        - paragraph [ref=e14]: Real-time monitoring of fraud detection across 10 different scenarios
+      - generic [ref=e15]:
+        - generic [ref=e16]:
+          - generic [ref=e17]:
+            - generic [ref=e18]:
+              - heading "Bot Detection Challenge" [level=2] [ref=e19]
+              - paragraph [ref=e20]: Mix of human and bot behaviors to test bot detection accuracy
+            - generic [ref=e24]: RUNNING
+          - generic [ref=e26]:
+            - generic [ref=e27]: Progress
+            - generic [ref=e28]: 0 / 15 sessions
+        - generic [ref=e30]:
+          - generic [ref=e31]:
+            - generic [ref=e32]: Ingested
+            - generic [ref=e33]: "0"
+          - generic [ref=e34]:
+            - generic [ref=e35]: Analyzed
+            - generic [ref=e36]: "0"
+          - generic [ref=e37]:
+            - generic [ref=e38]: Correct
+            - generic [ref=e39]: "0"
+          - generic [ref=e40]:
+            - generic [ref=e41]: False +
+            - generic [ref=e42]: "0"
+          - generic [ref=e43]:
+            - generic [ref=e44]: Accuracy
+            - generic [ref=e45]: 0%
+        - heading "Live Results Stream" [level=3] [ref=e47]
+  - generic [ref=e49]:
+    - generic [ref=e50]:
+      - generic [ref=e55]: SDK Status
+      - generic [ref=e56]: v0.3.0
+    - generic [ref=e57]:
+      - generic [ref=e58]:
+        - generic [ref=e59]: Device ID
+        - generic [ref=e60]: c92f88a0-1710-4a95-9c73-c19f4fd1ad3e
+      - generic [ref=e61]:
+        - generic [ref=e62]: Session ID
+        - generic [ref=e63]: 95318ff4-adf1-4e82-9820-717d897505f2
+      - generic [ref=e64]:
+        - generic [ref=e65]: Pulse Count
+        - generic [ref=e66]: "0"
+    - generic [ref=e67]:
+      - generic [ref=e68]: Current Payload Buffer
+      - generic [ref=e69]:
+        - generic [ref=e70]:
+          - img [ref=e71]
+          - text: Keyboard
+        - generic [ref=e73]: "0"
+      - generic [ref=e74]:
+        - generic [ref=e75]:
+          - img [ref=e76]
+          - text: Mouse/Touch
+        - generic [ref=e78]: "1"
+      - generic [ref=e79]:
+        - generic [ref=e80]:
+          - img [ref=e81]
+          - text: Sensors
+        - generic [ref=e83]: "1"
+    - generic [ref=e84]:
+      - generic [ref=e85]: Intelligence
+      - generic [ref=e86]: Pending
+    - generic [ref=e87]:
+      - generic [ref=e88]: Fingerprint
+      - generic [ref=e89]: Active
+  - button "Open Next.js Dev Tools" [ref=e95] [cursor=pointer]:
+    - img [ref=e96]
+  - alert [ref=e99]
+```

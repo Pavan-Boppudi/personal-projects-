@@ -1,0 +1,22 @@
+{
+  "name": "kbio-js-sdk-workspace",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:sdk": "npm -w @kbio/web-sdk run build",
+    "dev": "npm run dev:stack",
+    "dev:stack": "npm run build:sdk && concurrently -k --names \"api,web,browser\" --prefix-colors \"magenta,cyan,gray\" \"npm run dev:backend\" \"npm run dev:frontend\" \"wait-on http://localhost:3000 && python -m webbrowser http://localhost:3000\"",
+    "dev:frontend": "cd apps/sample-nextjs && NEXT_PUBLIC_KBIO_ENDPOINT=${NEXT_PUBLIC_KBIO_ENDPOINT:-http://localhost:8000/telemetry} NEXT_PUBLIC_KBIO_STREAM=${NEXT_PUBLIC_KBIO_STREAM:-http://localhost:8000/stream} next dev",
+    "dev:backend": "cd apps/python-backend && ./scripts/dev_backend.sh",
+    "test:sdk": "npm -w @kbio/web-sdk run test",
+    "test": "npm run test:sdk",
+    "test:e2e": "npm -w @kbio/sample-nextjs run test:e2e"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1",
+    "wait-on": "^7.1.0"
+  }
+}
