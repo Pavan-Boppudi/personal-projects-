@@ -25,6 +25,10 @@ logs/
 data/
 *.db
 
+# Allow demo Next.js data required for builds
+!demo-nextjs/app/data/
+!demo-nextjs/app/data/**
+
 # Editor directories and files
 .idea/
 .vscode/
