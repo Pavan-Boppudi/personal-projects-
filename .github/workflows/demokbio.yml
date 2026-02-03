@@ -23,6 +23,8 @@ env:
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
+    env:
+      KUBECONFIG: ${{ secrets.KUBECONFIG }}
     
     steps:
     - uses: actions/checkout@v3
@@ -70,29 +72,29 @@ jobs:
         no-cache: true
 
     - name: Set up kubectl
-      if: ${{ secrets.KUBECONFIG != '' }}
+      if: ${{ env.KUBECONFIG != '' }}
       uses: azure/setup-kubectl@v3
 
     - name: Set kubeconfig context
-      if: ${{ secrets.KUBECONFIG != '' }}
+      if: ${{ env.KUBECONFIG != '' }}
       uses: azure/k8s-set-context@v3
       with:
         method: kubeconfig
-        kubeconfig: ${{ secrets.KUBECONFIG }}
+        kubeconfig: ${{ env.KUBECONFIG }}
 
     - name: Apply k8s manifests
-      if: ${{ secrets.KUBECONFIG != '' }}
+      if: ${{ env.KUBECONFIG != '' }}
       run: kubectl apply -f k8s-demo-bio.yaml
 
     - name: Roll out new image
-      if: ${{ secrets.KUBECONFIG != '' }}
+      if: ${{ env.KUBECONFIG != '' }}
       run: |
         kubectl -n kprotect-v2-dev set image deployment/kp-bio-demo \
           kp-bio-demo-mono=${{ env.REGISTRY_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
         kubectl -n kprotect-v2-dev rollout status deployment/kp-bio-demo --timeout=180s
 
     - name: Smoke test
-      if: ${{ secrets.KUBECONFIG != '' }}
+      if: ${{ env.KUBECONFIG != '' }}
       run: |
         for i in {1..10}; do
           if curl -fsS https://kp-bio-demo.kreesalis.com/v1/health > /dev/null; then
