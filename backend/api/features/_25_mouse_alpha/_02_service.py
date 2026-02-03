@@ -1,0 +1,43 @@
+"""Mouse alpha data access layer."""
+
+from __future__ import annotations
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from ...core._25_org_workspace import resolve_org_workspace_sync
+from ...db.models import MouseAlpha
+from ._01_schemas import MouseAlphaCreate
+
+
+def create_mouse_alpha(db: Session, payload: MouseAlphaCreate) -> MouseAlpha:
+    """Create a mouse alpha record."""
+
+    org_id, workspace_id = resolve_org_workspace_sync(
+        db,
+        org_value=payload.org_id,
+        workspace_value=payload.workspace_id,
+    )
+    record = MouseAlpha(
+        device_client_id=payload.device_client_id,
+        fingerprint_id=payload.fingerprint_id,
+        mouse_alpha_payload=payload.mouse_alpha_payload,
+        org_id=org_id,
+        workspace_id=workspace_id,
+    )
+    db.add(record)
+    db.commit()
+    db.refresh(record)
+    return record
+
+
+def list_mouse_alpha(db: Session, skip: int, limit: int) -> list[MouseAlpha]:
+    """Return a page of mouse alpha records."""
+
+    return list(db.execute(select(MouseAlpha).offset(skip).limit(limit)).scalars())
+
+
+def get_mouse_alpha(db: Session, record_id: int) -> MouseAlpha | None:
+    """Fetch a mouse alpha record by id."""
+
+    return db.get(MouseAlpha, record_id)

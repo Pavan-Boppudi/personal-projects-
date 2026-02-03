@@ -1,0 +1,67 @@
+ = Keyboard Bot Detection Enhancements (2026-02-01)
+ KBio Engineering
+ :toc:
+ :toclevels: 2
+
+ == Summary
+ Added four high-value keyboard bot signals to the backend scorer, expanded rule explanations in the demo UI, and updated SDK/documentation to make telemetry and rule requirements explicit.
+
+ == Backend Scoring Updates
+ * Added rule checks:
+ ** KBOT-24 Quantized Timing Grid
+ ** KBOT-25 Near-Zero Dwell Ratio
+ ** KBOT-26 Overlap Ratio Extreme
+ ** KBOT-27 Inverted Keyup Timing
+ * New metrics exposed in components:
+ ** quantized_ratio
+ ** min_dwell_ratio
+ ** overlap_ratio
+ ** negative_dwell_ratio
+ * Added new thresholds to config:
+ ** min_dwell_ms, min_dwell_ratio_max
+ ** overlap_ratio_max, negative_dwell_ratio_max
+ ** quantization_ratio_max, quantization_tolerance_ms, quantization_steps_ms
+ * Updated grouping so KBOT-24 contributes to periodicity and KBOT-25 to consistency.
+
+ == Rule Definitions (New)
+ * KBOT-24 Quantized Timing Grid
+ ** Trigger: quantized_ratio > QUANTIZATION_RATIO_MAX
+ ** Purpose: detect timing intervals snapped to common timer grids (e.g., 10 ms / 16.7 ms).
+ * KBOT-25 Near-Zero Dwell Ratio
+ ** Trigger: min_dwell_ratio > MIN_DWELL_RATIO_MAX with dwell <= MIN_DWELL_MS
+ ** Purpose: catch unusually instantaneous keyup behavior.
+ * KBOT-26 Overlap Ratio Extreme
+ ** Trigger: overlap_ratio > OVERLAP_RATIO_MAX
+ ** Purpose: detect high frequency of keydown arriving before prior keyup.
+ * KBOT-27 Inverted Keyup Timing
+ ** Trigger: negative_dwell_ratio > NEGATIVE_DWELL_RATIO_MAX
+ ** Purpose: detect inverted/invalid keyup timing.
+
+ == Tests Added
+ * Added unit tests that trigger KBOT-24, KBOT-25, KBOT-26, KBOT-27.
+
+ == Documentation Updates
+ * features/keyboard-bot-detection-signals.md
+ ** Added KBOT-21..23 (already implemented) and KBOT-24..27.
+ ** Added explicit threshold defaults section.
+ * docs/keyboard-telemetry-web-sdk.md
+ ** Added event tuple schema, field definitions, and flag bitmask.
+ ** Added bot detection readiness notes (captureTiming, keyup completeness, flags).
+ * sdk-js/README.md
+ ** Added keyboard telemetry configuration snippet and link to tuple schema doc.
+
+ == UI Updates
+ * demo-nextjs/app/bot-detection/page.tsx
+ ** Replaced rule pill lists with detailed rule cards.
+ ** Each rule now includes: signal, trigger, and rationale.
+ * demo-nextjs/app/globals.css
+ ** Added styles for the rule card grid and metadata.
+
+ == Files Touched
+ * backend/api/features/_28_keyboard_bot_detection/_03_scoring.py
+ * backend/api/features/_28_keyboard_bot_detection/tests/test_scoring.py
+ * features/keyboard-bot-detection-signals.md
+ * docs/keyboard-telemetry-web-sdk.md
+ * sdk-js/README.md
+ * demo-nextjs/app/bot-detection/page.tsx
+ * demo-nextjs/app/globals.css

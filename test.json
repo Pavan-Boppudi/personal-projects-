@@ -1,0 +1,1446 @@
+{
+  "org_id": "11111111-1111-1111-1111-111111111111",
+  "workspace_id": "22222222-2222-2222-2222-222222222222",
+  "device_client_id": "018e9070-6c08-4283-8dfa-bf7981a86f0e",
+  "session_id": "sess_8fa8afe2-9c2c-4c20-9c2b-962abf019240",
+  "session_pulse": 1,
+  "mode": "single_event",
+  "action": "login_attempt",
+  "payload": {
+    "schema_version": "kbio.telemetry.v1",
+    "payload_id": "cf3f0d23-a5e9-41b2-9dae-8b3a45282ff4",
+    "app_id": "22222222-2222-2222-2222-222222222222",
+    "sdk": {
+      "name": "kbio-web",
+      "version": "0.1.0",
+      "instance_id": "sdk_00cb1182-43bb-497d-b1a6-427c3480312c"
+    },
+    "created_at": "2026-02-02T14:38:57.265Z",
+    "mode": "single_event",
+    "collection_window": {
+      "start_ms": 1770043110220,
+      "end_ms": 1770043137263
+    },
+    "identity": {
+      "device_id": "018e9070-6c08-4283-8dfa-bf7981a86f0e",
+      "session_id": "sess_8fa8afe2-9c2c-4c20-9c2b-962abf019240",
+      "session_pulse": 1,
+      "user_id": "srigadde01"
+    },
+    "context": {
+      "page": {
+        "url": "http://localhost:3000/sdk-data/login",
+        "title": "KBio Web SDK",
+        "loaded_at": 1770043109929
+      },
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+      "locale": "en-GB",
+      "timezone": "Asia/Calcutta",
+      "timezone_offset_minutes": -330,
+      "user_agent_data": {
+        "brands": [
+          {
+            "brand": "Not(A:Brand",
+            "version": "8"
+          },
+          {
+            "brand": "Chromium",
+            "version": "144"
+          },
+          {
+            "brand": "Google Chrome",
+            "version": "144"
+          }
+        ],
+        "mobile": false,
+        "platform": "macOS"
+      },
+      "identity_fields": {
+        "username_selectors": [
+          {
+            "selector": "input[name=\"username\"]",
+            "url": "/sdk-data/login",
+            "match": "prefix",
+            "present": true,
+            "field_kind": "text",
+            "input_type": "text",
+            "field_id_hash": "h8ce498338ce4",
+            "autocomplete_present": false,
+            "masked_input": false,
+            "value_length": 10,
+            "value_truncated": false,
+            "value": "srigadde01"
+          },
+          {
+            "selector": "input[name=\"phoneNumber\"]",
+            "url": "/sdk-data/login",
+            "match": "prefix",
+            "present": false
+          }
+        ]
+      }
+    },
+    "privacy": {
+      "consent_state": "granted",
+      "collection_tier": "standard",
+      "suppression": {
+        "keyboard_suppressed_events": 0,
+        "mouse_suppressed_events": 0
+      }
+    },
+    "capabilities": {
+      "storage": {
+        "local_storage": true,
+        "indexed_db": true,
+        "cookies": true,
+        "service_worker": true
+      },
+      "graphics": {
+        "canvas": true,
+        "webgl": true,
+        "webgl2": true
+      },
+      "audio": {
+        "web_audio": true
+      },
+      "input": {
+        "pointer": true,
+        "touch": false,
+        "keyboard": true
+      },
+      "performance": {
+        "resource_timing": true,
+        "long_tasks": true
+      }
+    },
+    "telemetry": {
+      "keyboard": {
+        "batch_id": "kb_k_930fae19-d885-44dd-b541-39eede5e57c2",
+        "events": [
+          [
+            11,
+            "MODIFIER",
+            "MODIFIER",
+            1770043118696,
+            8766.899999999965,
+            9291.700000000012,
+            0.5,
+            "STD",
+            8
+          ],
+          [
+            3,
+            "ALPHA",
+            "ALPHA",
+            1770043118696,
+            8951.099999999977,
+            0,
+            0.5,
+            "STD",
+            8
+          ],
+          [
+            11,
+            "MODIFIER",
+            "MODIFIER",
+            1770043118696,
+            9393.299999999988,
+            9544.599999999977,
+            0.5,
+            "STD",
+            8
+          ],
+          [
+            2,
+            "ALPHA",
+            "ALPHA",
+            1770043118696,
+            17842.399999999965,
+            18029.099999999977,
+            0.5,
+            "STD",
+            0
+          ],
+          [
+            4,
+            "ALPHA",
+            "ALPHA",
+            1770043118696,
+            18217.899999999965,
+            18366.5,
+            0.5,
+            "STD",
+            0
+          ],
+          [
+            11,
+            "NAV_EDIT",
+            "BACKSPACE",
+            1770043118696,
+            18651.599999999977,
+            18725.5,
+            0.5,
+            "STD",
+            0
+          ],
+          [
+            11,
+            "NAV_EDIT",
+            "BACKSPACE",
+            1770043118696,
+            18831.599999999977,
+            18904.5,
+            0.5,
+            "STD",
+            0
+          ],
+          [
+            11,
+            "NAV_EDIT",
+            "BACKSPACE",
+            1770043118696,
+            18981.70000000001,
+            19075.5,
+            0.5,
+            "STD",
+            0
+          ],
+          [
+            11,
+            "NAV_EDIT",
+            "BACKSPACE",
+            1770043118696,
+            19130.599999999977,
+            19249,
+            0.5,
+            "STD",
+            0
+          ],
+          [
+            2,
+            "ALPHA",
+            "ALPHA",
+            1770043118696,
+            19189.79999999999,
+            19294.5,
+            0.5,
+            "STD",
+            0
+          ],
+          [
+            4,
+            "ALPHA",
+            "ALPHA",
+            1770043118696,
+            19446.70000000001,
+            19582.599999999977,
+            0.5,
+            "STD",
+            0
+          ],
+          [
+            8,
+            "ALPHA",
+            "ALPHA",
+            1770043118696,
+            19609,
+            19702.70000000001,
+            0.5,
+            "STD",
+            0
+          ],
+          [
+            5,
+            "ALPHA",
+            "ALPHA",
+            1770043118696,
+            19925.5,
+            20035.79999999999,
+            0.5,
+            "STD",
+            0
+          ],
+          [
+            1,
+            "ALPHA",
+            "ALPHA",
+            1770043118696,
+            20017.599999999977,
+            20179.70000000001,
+            0.5,
+            "STD",
+            0
+          ],
+          [
+            3,
+            "ALPHA",
+            "ALPHA",
+            1770043118696,
+            20122.20000000001,
+            20224.70000000001,
+            0.5,
+            "STD",
+            0
+          ],
+          [
+            3,
+            "ALPHA",
+            "ALPHA",
+            1770043118696,
+            20271.70000000001,
+            20391,
+            0.5,
+            "STD",
+            0
+          ],
+          [
+            3,
+            "ALPHA",
+            "ALPHA",
+            1770043118696,
+            20466.20000000001,
+            20571.79999999999,
+            0.5,
+            "STD",
+            0
+          ],
+          [
+            11,
+            "NAV_EDIT",
+            "TAB",
+            1770043118696,
+            20645.29999999999,
+            20792.20000000001,
+            0.5,
+            "STD",
+            0
+          ],
+          [
+            3,
+            "ALPHA",
+            "ALPHA",
+            1770043118696,
+            21199.599999999977,
+            21383.79999999999,
+            0.5,
+            "STD",
+            0
+          ],
+          [
+            6,
+            "ALPHA",
+            "ALPHA",
+            1770043118696,
+            21380.20000000001,
+            21527.70000000001,
+            0.5,
+            "STD",
+            0
+          ],
+          [
+            1,
+            "ALPHA",
+            "ALPHA",
+            1770043118696,
+            21498.20000000001,
+            21637.099999999977,
+            0.5,
+            "STD",
+            0
+          ],
+          [
+            8,
+            "ALPHA",
+            "ALPHA",
+            1770043118696,
+            21606,
+            21738.099999999977,
+            0.5,
+            "STD",
+            0
+          ],
+          [
+            5,
+            "ALPHA",
+            "ALPHA",
+            1770043118696,
+            21845.599999999977,
+            21963.899999999965,
+            0.5,
+            "STD",
+            0
+          ],
+          [
+            7,
+            "ALPHA",
+            "ALPHA",
+            1770043118696,
+            21964.70000000001,
+            22099,
+            0.5,
+            "STD",
+            0
+          ],
+          [
+            11,
+            "MODIFIER",
+            "MODIFIER",
+            1770043118696,
+            22236.20000000001,
+            24200.70000000001,
+            0.5,
+            "STD",
+            8
+          ],
+          [
+            2,
+            "NUMBER",
+            "NUMBER",
+            1770043118696,
+            22925.899999999965,
+            23104.099999999977,
+            0.5,
+            "STD",
+            8
+          ],
+          [
+            5,
+            "ALPHA",
+            "ALPHA",
+            1770043118696,
+            23766.20000000001,
+            23838.399999999965,
+            0.5,
+            "STD",
+            8
+          ],
+          [
+            2,
+            "ALPHA",
+            "ALPHA",
+            1770043118696,
+            23885.20000000001,
+            24034.399999999965,
+            0.5,
+            "STD",
+            8
+          ],
+          [
+            8,
+            "ALPHA",
+            "ALPHA",
+            1770043118696,
+            24079.70000000001,
+            24183.899999999965,
+            0.5,
+            "STD",
+            8
+          ],
+          [
+            10,
+            "NUMBER",
+            "NUMBER",
+            1770043118696,
+            24334.20000000001,
+            24455,
+            0.5,
+            "STD",
+            0
+          ],
+          [
+            7,
+            "NUMBER",
+            "NUMBER",
+            1770043118696,
+            24606.20000000001,
+            24695.20000000001,
+            0.5,
+            "STD",
+            0
+          ],
+          [
+            10,
+            "NUMBER",
+            "NUMBER",
+            1770043118696,
+            26375.79999999999,
+            26465.399999999965,
+            0.5,
+            "STD",
+            0
+          ],
+          [
+            1,
+            "NUMBER",
+            "NUMBER",
+            1770043118696,
+            26525.399999999965,
+            26675.70000000001,
+            0.5,
+            "STD",
+            0
+          ]
+        ],
+        "suppression": {
+          "keyboard_suppressed_events": 0,
+          "consent": 0,
+          "redacted": 0,
+          "password": 0,
+          "route": 0
+        },
+        "integrity": {
+          "dropped_counts": {
+            "keyboard": 0
+          }
+        },
+        "timing": [
+          [
+            0,
+            8766.899999999965,
+            8762.700000000012,
+            1770043118696
+          ],
+          [
+            1,
+            8951.099999999977,
+            8943.599999999977,
+            1770043118880
+          ],
+          [
+            2,
+            9393.299999999988,
+            9391.5,
+            1770043119322
+          ],
+          [
+            3,
+            17842.399999999965,
+            17838.399999999965,
+            1770043127771
+          ],
+          [
+            4,
+            18217.899999999965,
+            18213.099999999977,
+            1770043128147
+          ],
+          [
+            5,
+            18651.599999999977,
+            18647.20000000001,
+            1770043128581
+          ],
+          [
+            6,
+            18831.599999999977,
+            18827.29999999999,
+            1770043128761
+          ],
+          [
+            7,
+            18981.70000000001,
+            18977.099999999977,
+            1770043128911
+          ],
+          [
+            8,
+            19130.599999999977,
+            19126.899999999965,
+            1770043129060
+          ],
+          [
+            9,
+            19189.79999999999,
+            19186.70000000001,
+            1770043129119
+          ],
+          [
+            10,
+            19446.70000000001,
+            19442.20000000001,
+            1770043129376
+          ],
+          [
+            11,
+            19609,
+            19606.20000000001,
+            1770043129538
+          ],
+          [
+            12,
+            19925.5,
+            19922.5,
+            1770043129854
+          ],
+          [
+            13,
+            20017.599999999977,
+            20012.899999999965,
+            1770043129947
+          ],
+          [
+            14,
+            20122.20000000001,
+            20117.5,
+            1770043130051
+          ],
+          [
+            15,
+            20271.70000000001,
+            20267.29999999999,
+            1770043130201
+          ],
+          [
+            16,
+            20466.20000000001,
+            20462.099999999977,
+            1770043130395
+          ],
+          [
+            17,
+            20645.29999999999,
+            20641.79999999999,
+            1770043130574
+          ],
+          [
+            18,
+            21199.599999999977,
+            21197.099999999977,
+            1770043131129
+          ],
+          [
+            19,
+            21380.20000000001,
+            21377.70000000001,
+            1770043131309
+          ],
+          [
+            20,
+            21498.20000000001,
+            21496.70000000001,
+            1770043131427
+          ],
+          [
+            21,
+            21606,
+            21603.79999999999,
+            1770043131535
+          ],
+          [
+            22,
+            21845.599999999977,
+            21843.20000000001,
+            1770043131775
+          ],
+          [
+            23,
+            21964.70000000001,
+            21963.29999999999,
+            1770043131894
+          ],
+          [
+            24,
+            22236.20000000001,
+            22232.599999999977,
+            1770043132165
+          ],
+          [
+            25,
+            22925.899999999965,
+            22922.599999999977,
+            1770043132855
+          ],
+          [
+            26,
+            23766.20000000001,
+            23762.5,
+            1770043133695
+          ],
+          [
+            27,
+            23885.20000000001,
+            23881.899999999965,
+            1770043133814
+          ],
+          [
+            28,
+            24079.70000000001,
+            24076.70000000001,
+            1770043134009
+          ],
+          [
+            29,
+            24334.20000000001,
+            24332,
+            1770043134263
+          ],
+          [
+            30,
+            24606.20000000001,
+            24603.899999999965,
+            1770043134535
+          ],
+          [
+            31,
+            26375.79999999999,
+            26372.099999999977,
+            1770043136305
+          ],
+          [
+            32,
+            26525.399999999965,
+            26521.79999999999,
+            1770043136455
+          ]
+        ],
+        "field_context": [
+          {
+            "field_id_hash": "h8ce498338ce4",
+            "field_kind": "text",
+            "autocomplete_present": false,
+            "masked_input": false,
+            "focus_ts_ms": 1602.0999999999767,
+            "blur_ts_ms": 1617.5999999999767,
+            "keystroke_count_bucket": "0",
+            "backspace_count_bucket": "0",
+            "paste_detected": false
+          },
+          {
+            "field_id_hash": "h5d876f9a5d87",
+            "field_kind": "other",
+            "autocomplete_present": false,
+            "masked_input": true,
+            "focus_ts_ms": 1617.7000000000116,
+            "blur_ts_ms": 1620.5,
+            "keystroke_count_bucket": "0",
+            "backspace_count_bucket": "0",
+            "paste_detected": false
+          },
+          {
+            "field_id_hash": "h8ce498338ce4",
+            "field_kind": "text",
+            "autocomplete_present": false,
+            "masked_input": false,
+            "focus_ts_ms": 1622.2000000000116,
+            "blur_ts_ms": 2917.7999999999884,
+            "keystroke_count_bucket": "0",
+            "backspace_count_bucket": "0",
+            "paste_detected": false
+          },
+          {
+            "field_id_hash": "h8ce498338ce4",
+            "field_kind": "text",
+            "autocomplete_present": false,
+            "masked_input": false,
+            "focus_ts_ms": 17255.599999999977,
+            "blur_ts_ms": 20645.79999999999,
+            "keystroke_count_bucket": "6-20",
+            "backspace_count_bucket": "3-10",
+            "paste_detected": false
+          },
+          {
+            "field_id_hash": "h5d876f9a5d87",
+            "field_kind": "other",
+            "autocomplete_present": false,
+            "masked_input": true,
+            "focus_ts_ms": 20646.70000000001,
+            "blur_ts_ms": 25769.099999999977,
+            "keystroke_count_bucket": "6-20",
+            "backspace_count_bucket": "0",
+            "paste_detected": false
+          },
+          {
+            "field_id_hash": "h8ce498338ce4",
+            "field_kind": "text",
+            "autocomplete_present": false,
+            "masked_input": false,
+            "focus_ts_ms": 25769.899999999965,
+            "blur_ts_ms": 27229,
+            "keystroke_count_bucket": "1-5",
+            "backspace_count_bucket": "0",
+            "paste_detected": false
+          }
+        ]
+      },
+      "mouse": {
+        "batch_id": "kb_m_f0c7f08b-9217-41f6-9b07-38490cdcdc50",
+        "gestures": [
+          [
+            1770043118924,
+            5353,
+            995.38,
+            985.39,
+            0.19,
+            15.48,
+            0.25,
+            0.01,
+            1.01,
+            0,
+            0.01,
+            0,
+            0,
+            1
+          ]
+        ],
+        "batch_aggregates": {
+          "gesture_count": 1,
+          "click_count": 0,
+          "duration_ms_p50": 5353,
+          "duration_ms_p90": 5353,
+          "velocity_p50": 0,
+          "velocity_p90": 0,
+          "gestures_per_second": 0.19
+        },
+        "suppression": {
+          "mouse_suppressed_events": 0,
+          "consent": 0,
+          "redacted": 0,
+          "route": 0
+        },
+        "integrity": {
+          "dropped_counts": {
+            "mouse": 26
+          }
+        }
+      },
+      "device": {
+        "fingerprint_id": "fp_dev_188c078f-ba89-47c1-982b-0b1a40d11522",
+        "signals": {
+          "screen": {
+            "width": 1920,
+            "height": 1080,
+            "avail_width": 1920,
+            "avail_height": 984,
+            "color_depth": 24,
+            "pixel_ratio": 1,
+            "viewport": {
+              "width": 1350,
+              "height": 863
+            }
+          },
+          "navigator": {
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+            "language": "en-GB",
+            "languages_count": 3,
+            "platform": "MacIntel",
+            "hardware_concurrency": 12,
+            "device_memory_gb": 8,
+            "max_touch_points": 0
+          },
+          "timezone": {
+            "iana": "Asia/Calcutta",
+            "offset_minutes": -330
+          },
+          "capabilities": {
+            "storage": {
+              "local_storage": true,
+              "indexed_db": true,
+              "cookies": true,
+              "service_worker": true
+            },
+            "graphics": {
+              "canvas": true,
+              "webgl": true,
+              "webgl2": true
+            },
+            "audio": {
+              "web_audio": true
+            },
+            "input": {
+              "pointer": true,
+              "touch": false,
+              "keyboard": true
+            },
+            "performance": {
+              "resource_timing": true,
+              "long_tasks": true
+            }
+          },
+          "software": {
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+            "platform": "MacIntel",
+            "language": "en-GB",
+            "languages": [
+              "en-GB",
+              "en-US",
+              "en"
+            ],
+            "cookie_enabled": true,
+            "webdriver": false,
+            "timezone": "Asia/Calcutta",
+            "locale": "en-GB",
+            "intl": {
+              "calendar": "gregory",
+              "numbering_system": "latn"
+            },
+            "plugins_length": 5,
+            "mime_types_length": 2,
+            "pdf_viewer_enabled": true,
+            "features": {
+              "webassembly": true,
+              "shared_array_buffer": false,
+              "cross_origin_isolated": false
+            },
+            "user_agent_data": {
+              "brands": [
+                {
+                  "brand": "Not(A:Brand",
+                  "version": "8"
+                },
+                {
+                  "brand": "Chromium",
+                  "version": "144"
+                },
+                {
+                  "brand": "Google Chrome",
+                  "version": "144"
+                }
+              ],
+              "mobile": false,
+              "architecture": "arm",
+              "bitness": "64",
+              "fullVersionList": [
+                {
+                  "brand": "Not(A:Brand",
+                  "version": "8.0.0.0"
+                },
+                {
+                  "brand": "Chromium",
+                  "version": "144.0.7559.110"
+                },
+                {
+                  "brand": "Google Chrome",
+                  "version": "144.0.7559.110"
+                }
+              ],
+              "model": "",
+              "platform": "macOS",
+              "platformVersion": "15.5.0",
+              "uaFullVersion": "144.0.7559.110"
+            }
+          },
+          "hardware": {
+            "cpu": {
+              "hardware_concurrency": 12
+            },
+            "memory": {
+              "device_memory_gb": 8,
+              "js_heap_limit": {
+                "js_heap_size_limit": 4395630592,
+                "total_js_heap_size": 46606101,
+                "used_js_heap_size": 41783613
+              }
+            },
+            "display": {
+              "screen": {
+                "width": 1920,
+                "height": 1080,
+                "color_depth": 24,
+                "pixel_depth": 24,
+                "pixel_ratio": 1,
+                "orientation_type": "landscape-primary",
+                "orientation_angle": 0
+              }
+            },
+            "display_preferences": {
+              "prefers_dark": true,
+              "prefers_light": false,
+              "prefers_reduced_motion": false,
+              "prefers_contrast_more": false,
+              "prefers_contrast_less": false,
+              "forced_colors": false,
+              "color_gamut": "srgb",
+              "hdr_support": false
+            },
+            "network": {
+              "effective_type": "4g",
+              "downlink": 7.65,
+              "rtt": 50,
+              "save_data": false
+            },
+            "storage": {
+              "quota": 296630877388,
+              "usage": 17341
+            },
+            "battery": {
+              "present": true,
+              "charging": true,
+              "level": 1,
+              "level_percent": 100,
+              "charging_time": 0,
+              "discharging_time": null
+            },
+            "peripherals": {
+              "bluetooth_api": true,
+              "usb_api": true,
+              "hid_api": true,
+              "serial_api": true,
+              "gamepad_api": true,
+              "permissions": {
+                "camera": "prompt",
+                "microphone": "prompt",
+                "geolocation": "granted",
+                "notifications": "prompt"
+              },
+              "media_devices_count": {
+                "audiooutput": 1
+              },
+              "media_devices_labels_visible": false,
+              "gamepads_count": 0
+            }
+          },
+          "capture_mode": "raw",
+          "webgl": {
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "shading_language_version": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+            "is_webgl2": true,
+            "max_texture_size": 16384,
+            "max_renderbuffer_size": 16384,
+            "max_viewport_dims": {
+              "0": 16384,
+              "1": 16384
+            },
+            "max_vertex_attribs": 16,
+            "max_varying_vectors": 30,
+            "unmasked_vendor": "Google Inc. (Apple)",
+            "unmasked_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)"
+          },
+          "raw": {
+            "canvas": {
+              "width": 16,
+              "height": 16,
+              "format": "rgba4",
+              "pixels_sample": [
+                15,
+                6,
+                0,
+                15,
+                15,
+                6,
+                0,
+                15,
+                15,
+                6,
+                0,
+                15,
+                15,
+                6,
+                0,
+                15,
+                15,
+                6,
+                0,
+                15,
+                15,
+                6,
+                0,
+                15,
+                15,
+                6,
+                0,
+                15,
+                15,
+                6,
+                0,
+                15
+              ],
+              "stats": {
+                "mean_luma": 0.4747,
+                "stdev_luma": 0.0828,
+                "min_luma": 0.3294,
+                "max_luma": 0.8329,
+                "unique_colors": 18,
+                "saturation_ratio": 0.7305
+              },
+              "anomaly": {
+                "is_uniform": false,
+                "is_high_variance": false,
+                "note": "normal"
+              },
+              "imperfections": {
+                "mean_delta": 0.417,
+                "max_delta": 3.333,
+                "outlier_ratio": 0.0938,
+                "hotspots": [
+                  {
+                    "x": 9,
+                    "y": 9,
+                    "delta": 3.333,
+                    "rgba4": [
+                      0,
+                      6,
+                      9,
+                      15
+                    ]
+                  },
+                  {
+                    "x": 9,
+                    "y": 3,
+                    "delta": 2.667,
+                    "rgba4": [
+                      0,
+                      6,
+                      9,
+                      15
+                    ]
+                  },
+                  {
+                    "x": 3,
+                    "y": 9,
+                    "delta": 2.667,
+                    "rgba4": [
+                      0,
+                      6,
+                      9,
+                      15
+                    ]
+                  },
+                  {
+                    "x": 1,
+                    "y": 2,
+                    "delta": 2.445,
+                    "rgba4": [
+                      15,
+                      12,
+                      10,
+                      15
+                    ]
+                  },
+                  {
+                    "x": 9,
+                    "y": 4,
+                    "delta": 2,
+                    "rgba4": [
+                      0,
+                      6,
+                      9,
+                      15
+                    ]
+                  },
+                  {
+                    "x": 10,
+                    "y": 4,
+                    "delta": 2,
+                    "rgba4": [
+                      15,
+                      6,
+                      0,
+                      15
+                    ]
+                  },
+                  {
+                    "x": 9,
+                    "y": 5,
+                    "delta": 2,
+                    "rgba4": [
+                      0,
+                      6,
+                      9,
+                      15
+                    ]
+                  },
+                  {
+                    "x": 10,
+                    "y": 5,
+                    "delta": 2,
+                    "rgba4": [
+                      15,
+                      6,
+                      0,
+                      15
+                    ]
+                  },
+                  {
+                    "x": 9,
+                    "y": 6,
+                    "delta": 2,
+                    "rgba4": [
+                      0,
+                      6,
+                      9,
+                      15
+                    ]
+                  },
+                  {
+                    "x": 10,
+                    "y": 6,
+                    "delta": 2,
+                    "rgba4": [
+                      15,
+                      6,
+                      0,
+                      15
+                    ]
+                  },
+                  {
+                    "x": 9,
+                    "y": 7,
+                    "delta": 2,
+                    "rgba4": [
+                      0,
+                      6,
+                      9,
+                      15
+                    ]
+                  },
+                  {
+                    "x": 10,
+                    "y": 7,
+                    "delta": 2,
+                    "rgba4": [
+                      15,
+                      6,
+                      0,
+                      15
+                    ]
+                  }
+                ]
+              }
+            },
+            "webgl": {
+              "width": 16,
+              "height": 16,
+              "format": "rgba4",
+              "pixels_sample": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "stats": {
+                "mean_luma": 0.1337,
+                "stdev_luma": 0.2152,
+                "min_luma": 0,
+                "max_luma": 0.5342,
+                "unique_colors": 9,
+                "saturation_ratio": 0.1953
+              },
+              "anomaly": {
+                "is_uniform": false,
+                "is_high_variance": false,
+                "note": "normal"
+              },
+              "imperfections": {
+                "mean_delta": 0.618,
+                "max_delta": 4.082,
+                "outlier_ratio": 0.1328,
+                "hotspots": [
+                  {
+                    "x": 12,
+                    "y": 3,
+                    "delta": 4.082,
+                    "rgba4": [
+                      3,
+                      9,
+                      13,
+                      15
+                    ]
+                  },
+                  {
+                    "x": 3,
+                    "y": 3,
+                    "delta": 3.862,
+                    "rgba4": [
+                      3,
+                      8,
+                      13,
+                      14
+                    ]
+                  },
+                  {
+                    "x": 8,
+                    "y": 11,
+                    "delta": 3.47,
+                    "rgba4": [
+                      3,
+                      9,
+                      13,
+                      15
+                    ]
+                  },
+                  {
+                    "x": 7,
+                    "y": 11,
+                    "delta": 3.112,
+                    "rgba4": [
+                      3,
+                      8,
+                      13,
+                      14
+                    ]
+                  },
+                  {
+                    "x": 11,
+                    "y": 5,
+                    "delta": 2.917,
+                    "rgba4": [
+                      3,
+                      9,
+                      13,
+                      15
+                    ]
+                  },
+                  {
+                    "x": 10,
+                    "y": 7,
+                    "delta": 2.917,
+                    "rgba4": [
+                      3,
+                      9,
+                      13,
+                      15
+                    ]
+                  },
+                  {
+                    "x": 9,
+                    "y": 9,
+                    "delta": 2.917,
+                    "rgba4": [
+                      3,
+                      9,
+                      13,
+                      15
+                    ]
+                  },
+                  {
+                    "x": 3,
+                    "y": 5,
+                    "delta": 2.723,
+                    "rgba4": [
+                      0,
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "x": 4,
+                    "y": 7,
+                    "delta": 2.723,
+                    "rgba4": [
+                      0,
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "x": 5,
+                    "y": 9,
+                    "delta": 2.723,
+                    "rgba4": [
+                      0,
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "x": 6,
+                    "y": 11,
+                    "delta": 2.723,
+                    "rgba4": [
+                      0,
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "x": 4,
+                    "y": 5,
+                    "delta": 2.695,
+                    "rgba4": [
+                      3,
+                      8,
+                      13,
+                      14
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "probe_timings_ms": {
+            "canvas": 6.899999999965075,
+            "webgl": 7
+          }
+        },
+        "missing_signals": [
+          {
+            "name": "audio",
+            "reason": "TIMEOUT"
+          }
+        ]
+      },
+      "network": {
+        "fingerprint_id": "fp_net_d1c9fd7e-f7d1-432d-8d1b-512af570691d",
+        "signals": {
+          "connection": {
+            "effective_type": "4g",
+            "rtt_ms": 50,
+            "downlink_mbps": 7.65,
+            "is_cellular": false,
+            "is_mobile": false,
+            "save_data": false
+          },
+          "online": true,
+          "wifi": {
+            "ssid": null,
+            "status": "unavailable_in_browser"
+          },
+          "vpn": {
+            "status": "unavailable_in_browser"
+          },
+          "proxy": {
+            "status": "unavailable_in_browser"
+          },
+          "endpoint_rtt_ms": 1737,
+          "resource_timing_summary": {
+            "count": 13,
+            "dns_ms_p50": 0,
+            "connect_ms_p50": 0,
+            "ttfb_ms_p50": 7,
+            "response_ms_p50": 1
+          },
+          "webrtc": {
+            "available": true
+          }
+        },
+        "missing_signals": []
+      }
+    },
+    "action": "login_attempt",
+    "action_timestamp_ms": 1770043137263
+  }
+}

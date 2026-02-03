@@ -1,0 +1,30 @@
+{
+  "name": "kbio-web-sdk",
+  "version": "0.1.0",
+  "description": "KBio web analytics SDK",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "browser": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "unpkg": "dist/index.global.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs,iife --dts --global-name KBio --out-dir dist",
+    "dev": "tsup src/index.ts --format esm,cjs,iife --dts --global-name KBio --out-dir dist --watch",
+    "prepare": "npm run build"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.1",
+    "typescript": "^5.4.5"
+  }
+}

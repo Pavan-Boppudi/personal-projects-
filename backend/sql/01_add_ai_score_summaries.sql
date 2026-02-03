@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS ai_score_summaries (
+  id INTEGER PRIMARY KEY,
+  session_id TEXT NOT NULL,
+  session_pulse INTEGER NULL,
+  keyboard_bot_score REAL NOT NULL,
+  mouse_bot_score REAL NOT NULL,
+  device_network_bot_score REAL NOT NULL,
+  keyboard_behavior_score REAL NOT NULL,
+  mouse_behavior_score REAL NOT NULL,
+  behavioral_ensemble_score REAL NOT NULL,
+  overall_score_100 REAL NOT NULL,
+  overall_score REAL NOT NULL,
+  anomaly_level TEXT NOT NULL,
+  components_json TEXT NOT NULL,
+  org_id UUID NOT NULL,
+  workspace_id UUID NOT NULL,
+  user_id INTEGER NOT NULL,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);

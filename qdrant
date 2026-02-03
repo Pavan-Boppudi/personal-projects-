@@ -1,0 +1,12 @@
+
+from qdrant_client import QdrantClient
+
+qdrant_client = QdrantClient(
+    url="https://48d45fac-610b-4d57-98fb-f46328b46fca.europe-west3-0.gcp.cloud.qdrant.io:6333", 
+    api_key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3MiOiJtIn0.Ti1vot9AKwxt5pJNnpP6dkvN11_pBUxlox2qBDbXaYY",
+)
+
+print(qdrant_client.get_collections())
+
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3MiOiJtIn0.Ti1vot9AKwxt5pJNnpP6dkvN11_pBUxlox2qBDbXaYY
+https://48d45fac-610b-4d57-98fb-f46328b46fca.europe-west3-0.gcp.cloud.qdrant.io

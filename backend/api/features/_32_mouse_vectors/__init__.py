@@ -1,0 +1,1 @@
+"""Mouse vectorization feature package."""
