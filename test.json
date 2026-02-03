@@ -29,7 +29,7 @@
     },
     "context": {
       "page": {
-        "url": "http://localhost:3000/sdk-data/login",
+        "url": "https://kp-bio-demo.kreesalis.com/sdk-data/login",
         "title": "KBio Web SDK",
         "loaded_at": 1770043109929
       },

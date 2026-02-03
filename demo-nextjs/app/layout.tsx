@@ -1,5 +1,6 @@
 import "./globals.css";
 import Link from "next/link";
+import Script from "next/script";
 import type { ReactNode } from "react";
 import SdkBootstrap from "./components/SdkBootstrap";
 import SdkStatusWidget from "./components/SdkStatusWidget";
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
+        <Script src="/env.js" strategy="beforeInteractive" />
         <div className="site">
           <SdkBootstrap />
           <header className="site-header">

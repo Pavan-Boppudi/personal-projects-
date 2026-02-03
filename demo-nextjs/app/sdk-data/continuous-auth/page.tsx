@@ -83,7 +83,7 @@ export default function ContinuousAuthPage() {
           </p>
         </div>
         <pre className="code-block">{`initialize({
-  apiBaseUrl: "http://localhost:8000",
+  apiBaseUrl: "https://kp-bio-demo.kreesalis.com",
   orgCode: "11111111-1111-1111-1111-111111111111",
   workspaceCode: "22222222-2222-2222-2222-222222222222",
   collectionDisabledRoutes: ["/login/*", "/settings/security"],

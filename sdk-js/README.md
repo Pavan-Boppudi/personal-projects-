@@ -16,7 +16,7 @@ npm run build
 import { initialize } from "kbio-web-sdk";
 
 const sdk = initialize({
-  apiBaseUrl: "http://localhost:8000",
+  apiBaseUrl: "https://kp-bio-demo.kreesalis.com",
   orgCode: "11111111-1111-1111-1111-111111111111",
   workspaceCode: "22222222-2222-2222-2222-222222222222"
 });
@@ -35,7 +35,7 @@ sdk.identify({
 <script src="./dist/index.global.js"></script>
 <script>
   KBio.initialize({
-    apiBaseUrl: "http://localhost:8000",
+    apiBaseUrl: "https://kp-bio-demo.kreesalis.com",
     orgCode: "11111111-1111-1111-1111-111111111111",
     workspaceCode: "22222222-2222-2222-2222-222222222222"
   });
@@ -44,8 +44,8 @@ sdk.identify({
 
 ## Configuration
 
-- `apiBaseUrl` (string): Base URL for the KBio backend. Default `http://localhost:8000`.
-- `apiUrl` (string): Full API URL override (e.g. `http://localhost:8000/v1`).
+- `apiBaseUrl` (string): Base URL for the KBio backend. Default `https://kp-bio-demo.kreesalis.com`.
+- `apiUrl` (string): Full API URL override (e.g. `https://kp-bio-demo.kreesalis.com/v1`).
 - `apiV1Prefix` (string): API prefix appended to `apiBaseUrl`. Default `/v1`.
 - `orgId` / `workspaceId` (string UUID): Use explicit UUIDs if known.
 - `orgCode` / `workspaceCode` (string): Resolve or provision IDs by code.

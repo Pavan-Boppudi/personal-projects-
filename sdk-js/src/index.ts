@@ -402,7 +402,7 @@ const DEFAULT_CONFIG: Required<
     | "collectionDisabledRoutes"
   >
 > = {
-  apiBaseUrl: "http://localhost:8000",
+  apiBaseUrl: "https://kp-bio-demo.kreesalis.com",
   apiV1Prefix: "/v1",
   orgCode: "11111111-1111-1111-1111-111111111111",
   orgName: "Demo Org",

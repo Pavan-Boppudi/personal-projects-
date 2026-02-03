@@ -46,5 +46,5 @@ Optional environment variables for the demo:
 
 ## Verification
 1. Run the demo: `cd demo-nextjs && npm run dev`
-2. Visit: `http://localhost:3000/sdk-data/demo`
+2. Visit: `https://kp-bio-demo.kreesalis.com/sdk-data/demo`
 3. Type in the sandbox or click "Send test event" and confirm payloads update.

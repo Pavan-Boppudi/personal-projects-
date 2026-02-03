@@ -23,7 +23,7 @@ Alternative (no auto-reload):
 python -m backend.main
 ```
 
-The API will be available at `http://localhost:8000`.
+The API will be available at `https://kp-bio-demo.kreesalis.com`.
 
 ## 2) Build the web SDK
 
@@ -41,12 +41,12 @@ npm install
 npm run dev
 ```
 
-The app runs at `http://localhost:3000` and sends events to the backend.
+The app runs at `https://kp-bio-demo.kreesalis.com` and sends events to the backend.
 
 ## Optional environment overrides (demo)
 
 Set these in your shell before `npm run dev`:
 
-- `NEXT_PUBLIC_KBIO_API_BASE_URL` (default `http://localhost:8000`)
+- `NEXT_PUBLIC_KBIO_API_BASE_URL` (default `https://kp-bio-demo.kreesalis.com`)
 - `NEXT_PUBLIC_KBIO_ORG_CODE` (default `11111111-1111-1111-1111-111111111111`)
 - `NEXT_PUBLIC_KBIO_WORKSPACE_CODE` (default `22222222-2222-2222-2222-222222222222`)

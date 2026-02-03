@@ -1,11 +1,36 @@
 import { getClient, initialize, type KBioConfig } from "kbio-web-sdk";
 
+type RuntimeEnv = {
+  apiBaseUrl?: string;
+  orgCode?: string;
+  workspaceCode?: string;
+  orgId?: string;
+  workspaceId?: string;
+};
+
+const runtimeEnv: RuntimeEnv | undefined =
+  typeof window !== "undefined"
+    ? ((window as unknown as { __KBIO_ENV?: RuntimeEnv }).__KBIO_ENV ?? undefined)
+    : undefined;
+
+const pickRuntime = (value?: string) => (value && value.trim() ? value : undefined);
+
 export const KBIO_ENV = {
-  apiBaseUrl: process.env.NEXT_PUBLIC_KBIO_API_BASE_URL || "http://localhost:8000",
-  orgCode: process.env.NEXT_PUBLIC_KBIO_ORG_CODE || "11111111-1111-1111-1111-111111111111",
-  workspaceCode: process.env.NEXT_PUBLIC_KBIO_WORKSPACE_CODE || "22222222-2222-2222-2222-222222222222",
-  orgId: process.env.NEXT_PUBLIC_KBIO_ORG_ID,
-  workspaceId: process.env.NEXT_PUBLIC_KBIO_WORKSPACE_ID
+  apiBaseUrl:
+    pickRuntime(runtimeEnv?.apiBaseUrl) ||
+    process.env.NEXT_PUBLIC_KBIO_API_BASE_URL ||
+    "https://kp-bio-demo.kreesalis.com",
+  orgCode:
+    pickRuntime(runtimeEnv?.orgCode) ||
+    process.env.NEXT_PUBLIC_KBIO_ORG_CODE ||
+    "11111111-1111-1111-1111-111111111111",
+  workspaceCode:
+    pickRuntime(runtimeEnv?.workspaceCode) ||
+    process.env.NEXT_PUBLIC_KBIO_WORKSPACE_CODE ||
+    "22222222-2222-2222-2222-222222222222",
+  orgId: pickRuntime(runtimeEnv?.orgId) || process.env.NEXT_PUBLIC_KBIO_ORG_ID,
+  workspaceId:
+    pickRuntime(runtimeEnv?.workspaceId) || process.env.NEXT_PUBLIC_KBIO_WORKSPACE_ID
 };
 
 const isLocalApi =

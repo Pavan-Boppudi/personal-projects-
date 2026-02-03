@@ -177,7 +177,7 @@ export default function DashboardPage() {
     };
     const buffer = win.__kbioBuffer;
     if (!buffer?.pulses?.length) return;
-    const seeded = buffer.pulses.map((entry) => {
+    const seeded: PulseEntry[] = buffer.pulses.map((entry): PulseEntry => {
       const decision = buffer.decisions?.[entry.pulseKey];
       if (!decision) return entry;
       if (decision.status === "ready") {
