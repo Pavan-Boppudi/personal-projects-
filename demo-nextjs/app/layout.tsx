@@ -5,18 +5,12 @@ import type { ReactNode } from "react";
 import SdkBootstrap from "./components/SdkBootstrap";
 import SdkStatusWidget from "./components/SdkStatusWidget";
 import NavSessionActions from "./components/NavSessionActions";
+import NavLinks from "./components/NavLinks";
 
 export const metadata = {
   title: "KBio Web SDK",
   description: "A multi-signal behavioral telemetry engine for continuous authentication."
 };
-
-const NAV_LINKS = [
-  { href: "/", label: "Overview" },
-  { href: "/sdk-data", label: "SDK Data" },
-  { href: "/bot-detection", label: "Bot Detection" },
-  { href: "/deep-ai", label: "Deep AI" }
-];
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -31,13 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 <span className="brand-dot" />
                 KBio SignalOS
               </Link>
-              <nav className="nav">
-                {NAV_LINKS.map((link) => (
-                  <Link key={link.href} href={link.href} className="nav-link">
-                    {link.label}
-                  </Link>
-                ))}
-              </nav>
+              <NavLinks />
               <NavSessionActions />
             </div>
           </header>
