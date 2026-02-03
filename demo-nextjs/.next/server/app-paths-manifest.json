@@ -1,5 +1,5 @@
 {
-  "/_not-found/page": "app/_not-found/page.js",
+  "/page": "app/page.js",
   "/sdk-data/login/page": "app/sdk-data/login/page.js",
   "/sdk-data/dashboard/page": "app/sdk-data/dashboard/page.js"
 }
