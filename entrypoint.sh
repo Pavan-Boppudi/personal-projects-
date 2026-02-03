@@ -3,8 +3,11 @@ set -euo pipefail
 
 if [ -f /app/.env ]; then
   set -a
+  # Disable nounset while sourcing .env to avoid unbound errors on $ in secrets.
+  set +u
   # shellcheck disable=SC1091
   . /app/.env
+  set -u
   set +a
 fi
 
