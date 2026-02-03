@@ -21,6 +21,7 @@ class Settings(BaseSettings):
         env_file=(DEFAULT_ENV_FILE, ".env"),
         env_ignore_empty=True,
         populate_by_name=True,
+        extra="ignore",
     )
 
     api_v1_prefix: str = Field(default="/v1", alias="API_V1_PREFIX")
