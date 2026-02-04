@@ -1,10 +1,17 @@
 {
   "profiles": {
     "ai_generated": {
-      "review_threshold": 0.5,
-      "block_threshold": 0.65,
-      "model_weight": 0.6,
-      "rule_overrides": {}
+      "review_threshold": 0.58,
+      "block_threshold": 0.72,
+      "model_weight": 0.88,
+      "rule_overrides": {
+        "ELA_MAX_HIGH_V1": {
+          "disabled": true
+        },
+        "JPEG_QUALITY_HIGH_V1": {
+          "disabled": true
+        }
+      }
     },
     "ai_edited": {
       "review_threshold": 0.5,
@@ -13,10 +20,17 @@
       "rule_overrides": {}
     },
     "photo_of_photo": {
-      "review_threshold": 0.5,
-      "block_threshold": 0.65,
-      "model_weight": 0.6,
-      "rule_overrides": {}
+      "review_threshold": 0.75,
+      "block_threshold": 0.9,
+      "model_weight": 0.7,
+      "rule_overrides": {
+        "ELA_MAX_HIGH_V1": {
+          "disabled": true
+        },
+        "JPEG_QUALITY_HIGH_V1": {
+          "disabled": true
+        }
+      }
     }
   }
 }

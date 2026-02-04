@@ -12,6 +12,12 @@ def infer_tamper_hints(*, signals: dict, rule_report: dict, localization: dict |
         ai_meta = True
 
     photo_score, photo_reasons = _photo_of_photo_score(signals)
+    recapture_label, recapture_confidence, recapture_reasons = _recapture_label(
+        signals=signals,
+        screenshot_likely=screenshot_likely,
+        photo_score=photo_score,
+        photo_reasons=photo_reasons,
+    )
     manual_score, manual_reasons = _manual_edit_score(signals)
     ai_score, ai_reasons = _ai_edit_score(signals, localization, ai_meta)
 
@@ -19,6 +25,10 @@ def infer_tamper_hints(*, signals: dict, rule_report: dict, localization: dict |
         "photo_of_photo_likely": photo_score >= 0.6,
         "photo_of_photo_score": round(photo_score, 3),
         "photo_of_photo_reasons": photo_reasons,
+        "recapture_label": recapture_label,
+        "recapture_confidence": recapture_confidence,
+        "recapture_score": round(photo_score, 3),
+        "recapture_reasons": recapture_reasons,
         "screenshot_likely": screenshot_likely,
         "ai_inpainting_likely": ai_score >= 0.6,
         "ai_inpainting_score": round(ai_score, 3),
@@ -39,6 +49,30 @@ def infer_tamper_hints(*, signals: dict, rule_report: dict, localization: dict |
 def _photo_of_photo_score(signals: dict) -> tuple[float, list[str]]:
     score = 0.0
     reasons: list[str] = []
+    moire = _as_float(signals.get("moire_score"))
+    if moire is not None:
+        if moire >= 0.6:
+            score += 0.7
+            reasons.append(f"moire_score={moire:.2f}")
+        elif moire >= 0.45:
+            score += 0.4
+            reasons.append(f"moire_score={moire:.2f}")
+    banding = _as_float(signals.get("banding_score"))
+    if banding is not None:
+        if banding >= 0.6:
+            score += 0.65
+            reasons.append(f"banding_score={banding:.2f}")
+        elif banding >= 0.45:
+            score += 0.35
+            reasons.append(f"banding_score={banding:.2f}")
+    halftone = _as_float(signals.get("halftone_score"))
+    if halftone is not None:
+        if halftone >= 0.6:
+            score += 0.7
+            reasons.append(f"halftone_score={halftone:.2f}")
+        elif halftone >= 0.45:
+            score += 0.4
+            reasons.append(f"halftone_score={halftone:.2f}")
     resample = _as_float(signals.get("resample_periodicity"))
     if resample is not None and resample >= 0.28:
         score += 0.35
@@ -61,6 +95,67 @@ def _photo_of_photo_score(signals: dict) -> tuple[float, list[str]]:
         score += 0.1
         reasons.append(f"sharpness={sharpness:.1f}")
     return min(score, 1.0), reasons
+
+
+def _recapture_label(
+    *,
+    signals: dict,
+    screenshot_likely: bool,
+    photo_score: float,
+    photo_reasons: list[str],
+) -> tuple[str, str, list[str]]:
+    moire = _as_float(signals.get("moire_score"))
+    banding = _as_float(signals.get("banding_score"))
+    halftone = _as_float(signals.get("halftone_score"))
+
+    best_screen = _best_score(moire, banding)
+    best_signal = _best_score(moire, banding, halftone)
+
+    label = "UNKNOWN"
+    confidence = "low"
+
+    if halftone is not None and halftone >= 0.6 and (best_screen is None or halftone >= (best_screen - 0.1)):
+        label = "PRINT_RECAPTURE"
+        confidence = _confidence_from_score(halftone, photo_score)
+    elif best_screen is not None and best_screen >= 0.6:
+        label = "SCREEN_PHOTO"
+        confidence = _confidence_from_score(best_screen, photo_score)
+    elif screenshot_likely and (best_signal is None or best_signal < 0.35) and photo_score < 0.45:
+        label = "SCREENSHOT_LIKELY"
+        confidence = "medium" if screenshot_likely else "low"
+
+    reasons: list[str] = []
+    if moire is not None:
+        reasons.append(f"moire_score={moire:.2f}")
+    if banding is not None:
+        reasons.append(f"banding_score={banding:.2f}")
+    if halftone is not None:
+        reasons.append(f"halftone_score={halftone:.2f}")
+    if screenshot_likely:
+        reasons.append("screenshot_likely")
+    for reason in photo_reasons:
+        if reason not in reasons:
+            reasons.append(reason)
+    if not reasons:
+        reasons.append("insufficient_signal")
+
+    return label, confidence, reasons
+
+
+def _confidence_from_score(primary_score: float, photo_score: float) -> str:
+    score = max(primary_score, photo_score)
+    if score >= 0.75:
+        return "high"
+    if score >= 0.55:
+        return "medium"
+    return "low"
+
+
+def _best_score(*values: float | None) -> float | None:
+    present = [v for v in values if v is not None]
+    if not present:
+        return None
+    return float(max(present))
 
 
 def _manual_edit_score(signals: dict) -> tuple[float, list[str]]:

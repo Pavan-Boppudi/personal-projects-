@@ -8,7 +8,7 @@ import math
 from dataclasses import dataclass
 from typing import Iterable
 
-from PIL import Image, ImageChops, ImageFilter, ImageStat
+from PIL import Image, ImageChops, ImageFilter, ImageStat, ImageOps
 
 from backend.domain.images._20_pil_decode import decode_image
 
@@ -33,6 +33,8 @@ class LocalizationResult:
     analysis_height: int | None
     heatmap_png_base64: str | None
     mask_png_base64: str | None
+    heatmap_color_png_base64: str | None
+    mask_color_png_base64: str | None
     regions: list[dict]
     signals: dict
     patch_analysis: dict | None
@@ -50,6 +52,8 @@ def localize_suspects(*, image_bytes: bytes) -> dict:
             analysis_height=None,
             heatmap_png_base64=None,
             mask_png_base64=None,
+            heatmap_color_png_base64=None,
+            mask_color_png_base64=None,
             regions=[],
             signals={},
             patch_analysis=None,
@@ -67,6 +71,8 @@ def localize_suspects(*, image_bytes: bytes) -> dict:
             analysis_height=None,
             heatmap_png_base64=None,
             mask_png_base64=None,
+            heatmap_color_png_base64=None,
+            mask_color_png_base64=None,
             regions=[],
             signals={},
             patch_analysis=None,
@@ -120,6 +126,8 @@ def localize_suspects(*, image_bytes: bytes) -> dict:
         analysis_height=a_h,
         heatmap_png_base64=_encode_png_base64(fused),
         mask_png_base64=_encode_png_base64(mask),
+        heatmap_color_png_base64=_encode_png_base64(_colorize_heatmap(fused)),
+        mask_color_png_base64=_encode_png_base64(_colorize_mask(mask)),
         regions=regions,
         signals=signals,
         patch_analysis=patch_analysis,
@@ -457,7 +465,45 @@ def _extract_regions(*, mask: Image.Image, fused: Image.Image, scale_x: float, s
     return regions[:_MAX_REGIONS]
 
 
+def extract_regions_from_heatmap(
+    *, heatmap: Image.Image, image_size: tuple[int, int], hotspot_pct: float = _HOTSPOT_PCT
+) -> list[dict]:
+    """Extract suspect regions from a heatmap, scaled to the original image size."""
+    if heatmap.mode != "L":
+        heatmap = heatmap.convert("L")
+    h_w, h_h = heatmap.size
+    if h_w <= 0 or h_h <= 0:
+        return []
+    orig_w, orig_h = image_size
+    scale_x = orig_w / h_w
+    scale_y = orig_h / h_h
+    threshold = _percentile_from_hist(heatmap.histogram(), hotspot_pct)
+    if threshold is None:
+        threshold = 200
+    threshold = max(180, int(threshold))
+    mask = heatmap.point(lambda v: 255 if v >= threshold else 0)
+    mask = mask.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.MinFilter(3))
+    return _extract_regions(mask=mask, fused=heatmap, scale_x=scale_x, scale_y=scale_y)
+
+
 def _encode_png_base64(image: Image.Image) -> str:
     buf = io.BytesIO()
     image.save(buf, format="PNG")
     return base64.b64encode(buf.getvalue()).decode("ascii")
+
+
+def _colorize_heatmap(heatmap: Image.Image) -> Image.Image:
+    gray = heatmap.convert("L")
+    stretched = ImageOps.autocontrast(gray)
+    colored = ImageOps.colorize(stretched, black=(0, 0, 0), mid=(255, 96, 0), white=(255, 255, 0))
+    alpha = stretched.point(lambda v: 0 if v < 16 else min(220, int(v * 0.9)))
+    colored.putalpha(alpha)
+    return colored
+
+
+def _colorize_mask(mask: Image.Image) -> Image.Image:
+    gray = mask.convert("L")
+    overlay = Image.new("RGBA", gray.size, (255, 72, 48, 0))
+    alpha = gray.point(lambda v: 180 if v > 0 else 0)
+    overlay.putalpha(alpha)
+    return overlay

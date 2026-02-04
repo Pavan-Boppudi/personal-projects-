@@ -5,11 +5,17 @@ from __future__ import annotations
 import math
 from io import BytesIO
 
+import numpy as np
 from PIL import Image, ImageChops, ImageFilter, ImageStat
 
 
 _MAX_METRIC_SIDE = 512
 _EDGE_THRESHOLD = 20
+_FFT_MAX_SIDE = 384
+_BANDING_MAX_SIDE = 512
+_HALFTONE_MAX_SIDE = 384
+_HALFTONE_MIN_STD = 2.0
+_HALFTONE_MAX_STD = 25.0
 
 _JPEG_LUMA_Q50 = [
     16, 11, 10, 16, 24, 40, 51, 61,
@@ -40,6 +46,9 @@ class MetricsResult:
         noise_residual_std: float | None,
         noise_residual_p95: float | None,
         resample_periodicity: float | None,
+        moire_score: float | None,
+        banding_score: float | None,
+        halftone_score: float | None,
         cfa_residual_corr: float | None,
         block_var_ratio: float | None,
         block_var_std: float | None,
@@ -61,6 +70,9 @@ class MetricsResult:
         self.noise_residual_std = noise_residual_std
         self.noise_residual_p95 = noise_residual_p95
         self.resample_periodicity = resample_periodicity
+        self.moire_score = moire_score
+        self.banding_score = banding_score
+        self.halftone_score = halftone_score
         self.cfa_residual_corr = cfa_residual_corr
         self.block_var_ratio = block_var_ratio
         self.block_var_std = block_var_std
@@ -87,6 +99,9 @@ def compute_metrics(*, image: Image.Image) -> MetricsResult:
             noise_residual_std=None,
             noise_residual_p95=None,
             resample_periodicity=None,
+            moire_score=None,
+            banding_score=None,
+            halftone_score=None,
             cfa_residual_corr=None,
             block_var_ratio=None,
             block_var_std=None,
@@ -112,6 +127,9 @@ def compute_metrics(*, image: Image.Image) -> MetricsResult:
     ela_mean, ela_max = _ela_metrics(img_rgb)
     noise_residual_mean, noise_residual_std, noise_residual_p95 = _noise_residual_metrics(gray)
     resample_periodicity = _resample_periodicity(gray)
+    moire_score = _moire_score(gray)
+    banding_score = _banding_score(gray)
+    halftone_score = _halftone_score(gray)
     cfa_residual_corr = _cfa_residual_correlation(img_rgb)
     block_var_ratio, block_var_std = _block_variance_metrics(gray)
 
@@ -129,6 +147,9 @@ def compute_metrics(*, image: Image.Image) -> MetricsResult:
         noise_residual_std=noise_residual_std,
         noise_residual_p95=noise_residual_p95,
         resample_periodicity=resample_periodicity,
+        moire_score=moire_score,
+        banding_score=banding_score,
+        halftone_score=halftone_score,
         cfa_residual_corr=cfa_residual_corr,
         block_var_ratio=block_var_ratio,
         block_var_std=block_var_std,
@@ -408,6 +429,201 @@ def _resample_periodicity(gray: Image.Image) -> float | None:
         return float(max(row_score or 0.0, col_score or 0.0))
     except Exception:  # noqa: BLE001
         return None
+
+
+def _moire_score(gray: Image.Image) -> float | None:
+    try:
+        base = _resize_gray(gray, _FFT_MAX_SIDE)
+        if base is None:
+            return None
+        crops = [base]
+        width, height = base.size
+        if width >= 160 and height >= 160:
+            crops.append(_center_crop(base, 0.8))
+            crops.append(_center_crop(base, 0.6))
+        scores = []
+        for crop in crops:
+            arr = _gray_array(crop)
+            if arr is None:
+                continue
+            ratio = _fft_peakiness_ratio(arr, min_radius_ratio=0.06)
+            score = _ratio_to_score(ratio, low=3.0, high=10.0) if ratio is not None else None
+            if score is not None:
+                scores.append(score)
+        if not scores:
+            return None
+        return float(np.median(scores))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _banding_score(gray: Image.Image) -> float | None:
+    try:
+        base = _resize_gray(gray, _BANDING_MAX_SIDE)
+        if base is None:
+            return None
+        crops = [base]
+        width, height = base.size
+        if width >= 160 and height >= 160:
+            crops.append(_center_crop(base, 0.8))
+        scores = []
+        for crop in crops:
+            arr = _gray_array(crop)
+            if arr is None:
+                continue
+            score = _banding_score_array(arr)
+            if score is not None:
+                scores.append(score)
+        if not scores:
+            return None
+        return float(np.median(scores))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _halftone_score(gray: Image.Image) -> float | None:
+    try:
+        base = _resize_gray(gray, _HALFTONE_MAX_SIDE)
+        if base is None:
+            return None
+        arr = _gray_array(base)
+        if arr is None:
+            return None
+        height, width = arr.shape
+        if min(height, width) < 64:
+            return None
+        blur = base.filter(ImageFilter.GaussianBlur(radius=1))
+        blur_arr = _gray_array(blur)
+        if blur_arr is None:
+            return None
+        high = arr - blur_arr
+        patch = 64 if min(height, width) >= 128 else 32
+        step = patch
+        scores = []
+        max_patches = 36
+        for y in range(0, height - patch + 1, step):
+            for x in range(0, width - patch + 1, step):
+                patch_raw = arr[y : y + patch, x : x + patch]
+                std = float(patch_raw.std())
+                if std < _HALFTONE_MIN_STD or std > _HALFTONE_MAX_STD:
+                    continue
+                ratio = _fft_peakiness_ratio(high[y : y + patch, x : x + patch], min_radius_ratio=0.18)
+                score = _ratio_to_score(ratio, low=2.5, high=7.0) if ratio is not None else None
+                if score is None:
+                    continue
+                scores.append(score)
+                if score >= 0.85:
+                    return float(score)
+                if len(scores) >= max_patches:
+                    break
+            if len(scores) >= max_patches:
+                break
+        if not scores:
+            return None
+        return float(max(scores))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _resize_gray(gray: Image.Image, max_side: int) -> Image.Image | None:
+    try:
+        if max(gray.size) <= max_side:
+            return gray
+        img = gray.copy()
+        img.thumbnail((max_side, max_side), Image.BILINEAR)
+        return img
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _center_crop(image: Image.Image, ratio: float) -> Image.Image:
+    width, height = image.size
+    crop_w = max(1, int(width * ratio))
+    crop_h = max(1, int(height * ratio))
+    left = max(0, (width - crop_w) // 2)
+    top = max(0, (height - crop_h) // 2)
+    return image.crop((left, top, left + crop_w, top + crop_h))
+
+
+def _gray_array(gray: Image.Image) -> np.ndarray | None:
+    try:
+        arr = np.asarray(gray, dtype=np.float32)
+        if arr.ndim != 2:
+            return None
+        return arr
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _fft_peakiness_ratio(arr: np.ndarray, *, min_radius_ratio: float) -> float | None:
+    height, width = arr.shape
+    if height < 32 or width < 32:
+        return None
+    arr = arr - float(arr.mean())
+    if np.allclose(arr, 0.0):
+        return 0.0
+    window = np.outer(np.hanning(height), np.hanning(width))
+    fft = np.fft.fft2(arr * window)
+    mag = np.abs(np.fft.fftshift(fft))
+    cy, cx = height // 2, width // 2
+    min_radius = max(2, int(min(height, width) * min_radius_ratio))
+    y, x = np.ogrid[:height, :width]
+    mask = (y - cy) ** 2 + (x - cx) ** 2 >= min_radius * min_radius
+    values = mag[mask]
+    if values.size < 64:
+        return None
+    mean = float(values.mean())
+    if mean <= 1e-6:
+        return 0.0
+    peak = float(np.percentile(values, 99.5))
+    return float(peak / mean)
+
+
+def _ratio_to_score(ratio: float | None, *, low: float, high: float) -> float | None:
+    if ratio is None:
+        return None
+    if ratio <= low:
+        return 0.0
+    if ratio >= high:
+        return 1.0
+    return float((ratio - low) / (high - low))
+
+
+def _banding_score_array(arr: np.ndarray) -> float | None:
+    height, width = arr.shape
+    if height < 64 or width < 64:
+        return None
+    row_means = arr.mean(axis=1)
+    row_means = row_means - float(row_means.mean())
+    row_means = row_means * np.hanning(len(row_means))
+    row_score = _banding_score_series(row_means)
+    col_means = arr.mean(axis=0)
+    col_means = col_means - float(col_means.mean())
+    col_means = col_means * np.hanning(len(col_means))
+    col_score = _banding_score_series(col_means)
+    if row_score is None and col_score is None:
+        return None
+    return float(max(row_score or 0.0, col_score or 0.0))
+
+
+def _banding_score_series(series: np.ndarray) -> float | None:
+    n = len(series)
+    if n < 64:
+        return None
+    mag = np.abs(np.fft.rfft(series))
+    if mag.size < 8:
+        return None
+    start = 2
+    end = max(start + 1, mag.size // 6)
+    if end <= start:
+        return None
+    band = mag[start:end]
+    mean = float(band.mean())
+    if mean <= 1e-6:
+        return 0.0
+    peak = float(band.max())
+    ratio = peak / mean
+    return _ratio_to_score(ratio, low=2.5, high=7.0)
 
 
 def _periodicity_score(values: list[float]) -> float | None:

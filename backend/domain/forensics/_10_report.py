@@ -10,7 +10,10 @@ def build_forensics_report(
     decision: dict,
     localization: dict | None,
     tamper_hints: dict | None,
+    tamper_detection: dict | None = None,
     model_scores: dict | None,
+    provenance: dict | None = None,
+    ai_detection: dict | None = None,
 ) -> dict:
     triggered = rules.get("triggered_rules", []) if isinstance(rules, dict) else []
     coverage = rules.get("coverage", {}) if isinstance(rules, dict) else {}
@@ -35,11 +38,14 @@ def build_forensics_report(
 
     report = {
         "anomaly_score": anomaly_score,
-        "anomaly_label": _anomaly_label(anomaly_score),
+        "anomaly_label": _anomaly_label(anomaly_score, decision.get("label"), ai_detection),
         "anomaly_regions": anomaly_regions,
         "decision": decision,
         "tamper_hints": tamper_hints,
+        "tamper_detection": tamper_detection,
         "model_scores": model_scores or {},
+        "provenance": provenance,
+        "ai_detection": ai_detection,
         "checks": {
             "quality_flags": coverage.get("quality_flags", []),
             "categories_triggered": coverage.get("categories_triggered", []),
@@ -57,17 +63,42 @@ def build_forensics_report(
 def _anomaly_score(*, decision: dict, localization: dict | None) -> float:
     base = _safe_float(decision.get("risk_score")) or 0.0
     loc_ratio = 0.0
-    if localization and isinstance(localization, dict):
+    if decision.get("label") in {"no_strong_signal", "insufficient_evidence"}:
+        loc_ratio = 0.0
+    elif localization and isinstance(localization, dict):
         loc_ratio = _safe_float((localization.get("signals") or {}).get("fusion_hotspot_ratio")) or 0.0
     loc_score = min(1.0, loc_ratio * 5.0)
     score = min(1.0, 0.7 * base + 0.3 * loc_score)
     return round(score, 4)
 
 
-def _anomaly_label(score: float) -> str:
-    if score >= 0.75:
+def _anomaly_label(score: float, decision_label: object | None, ai_detection: dict | None) -> str:
+    label = str(decision_label or "")
+    ai = ai_detection or {}
+    ai_label = str(ai.get("label") or "")
+    ai_conf = _safe_float(ai.get("confidence")) or 0.0
+    ai_stable = ai.get("stable") is True
+    if label in {"no_strong_signal", "insufficient_evidence"}:
+        if score >= 0.8:
+            return "high"
+        if score >= 0.5:
+            return "medium"
+        return "low"
+    if ai_label == "verified_ai":
+        if score >= 0.65:
+            return "high"
+        if score >= 0.45:
+            return "medium"
+        return "low"
+    if ai_label == "likely_ai" and ai_conf >= 0.75 and ai_stable:
+        if score >= 0.65:
+            return "high"
+        if score >= 0.45:
+            return "medium"
+        return "low"
+    if score >= 0.8:
         return "high"
-    if score >= 0.45:
+    if score >= 0.5:
         return "medium"
     return "low"
 
@@ -83,6 +114,9 @@ def _signal_snapshot(signals: dict) -> dict:
         "noise_residual_std",
         "noise_residual_p95",
         "resample_periodicity",
+        "moire_score",
+        "banding_score",
+        "halftone_score",
         "jpeg_blockiness",
         "jpeg_quality_estimate",
         "edge_density",

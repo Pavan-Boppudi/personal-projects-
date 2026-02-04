@@ -50,3 +50,27 @@ Set these in your shell before `npm run dev`:
 - `NEXT_PUBLIC_KBIO_API_BASE_URL` (default `https://kp-bio-demo.kreesalis.com`)
 - `NEXT_PUBLIC_KBIO_ORG_CODE` (default `11111111-1111-1111-1111-111111111111`)
 - `NEXT_PUBLIC_KBIO_WORKSPACE_CODE` (default `22222222-2222-2222-2222-222222222222`)
+
+## Tamper detection (edited-photo)
+
+Tamper detection runs classical forensics by default and can optionally call pretrained
+localization models (TruFor/MVSS/CAT-Net) via HTTP.
+
+Environment variables:
+
+- `TAMPER_DETECT_ENABLED` (default `true`)
+- `TAMPER_TRUFOR_ENDPOINT`, `TAMPER_MVSS_ENDPOINT`, `TAMPER_CATNET_ENDPOINT`
+- `TAMPER_MODEL_TIMEOUT_SECONDS` (default `6.0`)
+- `TAMPER_TTA_ENABLED` (default `true`)
+- `TAMPER_TTA_JPEG_QUALITIES` (default `95,85,70`)
+
+Expected HTTP response shape from model services (JSON):
+
+```json
+{
+  "score": 0.0,
+  "heatmap_png_base64": "base64...",
+  "mask_png_base64": "base64...",
+  "reliability_png_base64": "base64..."
+}
+```

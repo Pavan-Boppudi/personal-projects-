@@ -272,10 +272,10 @@ button {
 
 .forensics-drop .dropzone {
   display: grid;
-  grid-template-columns: 28px 1fr;
-  grid-gap: 12px;
-  gap: 12px;
-  align-items: center;
+  grid-template-columns: 1fr;
+  grid-gap: 10px;
+  gap: 10px;
+  align-items: start;
   padding: 14px 16px;
   border-radius: 16px;
   border: 1px dashed rgba(255, 255, 255, 0.2);
@@ -283,7 +283,7 @@ button {
 }
 
 .forensics-drop .dropzone input {
-  grid-column: 1 / -1;
+  width: 100%;
 }
 
 .forensics-preview {

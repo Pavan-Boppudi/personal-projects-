@@ -27,7 +27,6 @@ const workflowOptions = [
 export default function PhotoForensicsPage() {
   const [mode, setMode] = useState<"upload" | "url">("upload");
   const [tenantId, setTenantId] = useState("dev");
-  const [workflowId, setWorkflowId] = useState("ai_generated");
   const [imageUrl, setImageUrl] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -55,6 +54,16 @@ export default function PhotoForensicsPage() {
       confidence: decision.confidence as number | undefined
     };
   }, [result]);
+
+  const primaryWorkflowId = useMemo(() => {
+    const res = (result?.result as Record<string, unknown> | undefined) ?? undefined;
+    return (res?.primary_workflow_id as string | undefined) ?? (res?.workflow_id as string | undefined);
+  }, [result]);
+
+  const primaryWorkflowLabel = useMemo(() => {
+    if (!primaryWorkflowId) return "Auto (all workflows)";
+    return workflowOptions.find((opt) => opt.value === primaryWorkflowId)?.label ?? primaryWorkflowId;
+  }, [primaryWorkflowId]);
 
   const ruleSummary = useMemo(() => {
     const rules = (result?.result as Record<string, unknown> | undefined)?.rules as
@@ -108,7 +117,7 @@ export default function PhotoForensicsPage() {
     try {
       const headers: Record<string, string> = {
         "x-tenant-id": tenantId,
-        "x-workflow-id": workflowId
+        "x-workflow-id": "all"
       };
 
       let response: Response;
@@ -206,7 +215,7 @@ export default function PhotoForensicsPage() {
             </div>
             <div className="signal-card">
               <strong>Workflow</strong>
-              <span>{workflowOptions.find((opt) => opt.value === workflowId)?.label}</span>
+              <span>{primaryWorkflowLabel}</span>
             </div>
           </div>
         </div>
@@ -223,20 +232,6 @@ export default function PhotoForensicsPage() {
                 value={tenantId}
                 onChange={(e) => setTenantId(e.target.value)}
               />
-            </div>
-            <div className="form-field">
-              <label className="field-label">Workflow</label>
-              <select
-                className="form-input"
-                value={workflowId}
-                onChange={(e) => setWorkflowId(e.target.value)}
-              >
-                {workflowOptions.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
             </div>
             <div className="form-field">
               <label className="field-label">Mode</label>
@@ -318,7 +313,7 @@ export default function PhotoForensicsPage() {
             </div>
             <div className="card">
               <span className="tag">Workflow</span>
-              <h3>{workflowId}</h3>
+              <h3>{primaryWorkflowLabel}</h3>
               <p>Tenant: {tenantId}</p>
             </div>
           </div>
@@ -352,7 +347,7 @@ export default function PhotoForensicsPage() {
               <div className="card">
                 <span className="tag">Confidence</span>
                 <h3>{decisionSummary.confidence ?? "n/a"}</h3>
-                <p>Workflow: {workflowId}</p>
+                <p>Workflow: {primaryWorkflowLabel}</p>
               </div>
             </div>
           </div>
@@ -454,10 +449,12 @@ export default function PhotoForensicsPage() {
                           <p>Upload an image (or provide a URL) to see overlay.</p>
                         </div>
                       )}
-                      {effectivePreviewUrl && localization.heatmap_png_base64 ? (
+                      {effectivePreviewUrl && (localization.heatmap_color_png_base64 || localization.heatmap_png_base64) ? (
                         <img
                           className="forensics-stage-overlay"
-                          src={`data:image/png;base64,${String(localization.heatmap_png_base64)}`}
+                          src={`data:image/png;base64,${String(
+                            localization.heatmap_color_png_base64 || localization.heatmap_png_base64
+                          )}`}
                           alt="Heatmap overlay"
                           style={{ opacity: overlayOpacity }}
                           loading="lazy"
@@ -481,10 +478,12 @@ export default function PhotoForensicsPage() {
                 ) : null}
 
                 {localizationView === "heatmap" ? (
-                  localization.heatmap_png_base64 ? (
+                  localization.heatmap_color_png_base64 || localization.heatmap_png_base64 ? (
                     <img
                       className="forensics-localization-image"
-                      src={`data:image/png;base64,${String(localization.heatmap_png_base64)}`}
+                      src={`data:image/png;base64,${String(
+                        localization.heatmap_color_png_base64 || localization.heatmap_png_base64
+                      )}`}
                       alt="Heatmap"
                       loading="lazy"
                     />
@@ -494,10 +493,12 @@ export default function PhotoForensicsPage() {
                 ) : null}
 
                 {localizationView === "mask" ? (
-                  localization.mask_png_base64 ? (
+                  localization.mask_color_png_base64 || localization.mask_png_base64 ? (
                     <img
                       className="forensics-localization-image"
-                      src={`data:image/png;base64,${String(localization.mask_png_base64)}`}
+                      src={`data:image/png;base64,${String(
+                        localization.mask_color_png_base64 || localization.mask_png_base64
+                      )}`}
                       alt="Mask"
                       loading="lazy"
                     />

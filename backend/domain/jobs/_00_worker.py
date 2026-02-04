@@ -77,6 +77,7 @@ def _run_one(
             config_version=cfg_version,
             config=cfg,
             workflow_id=rec.workflow_id,
+            filename=rec.input_ref.filename,
         )
         store.set_result(analysis_id=analysis_id, tenant_id=rec.tenant_id, result=result)
         duration_ms = (time.perf_counter() - start) * 1000

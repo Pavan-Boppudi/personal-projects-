@@ -275,6 +275,7 @@ def analyze_image(dataset_id: str, rel_path: str = Query(...)) -> dict[str, Any]
         config_version=cfg_version,
         config=cfg,
         workflow_id=workflow_id,
+        filename=path.name,
     )
 
     decision = analysis_result.get("decision") if isinstance(analysis_result, dict) else None
@@ -333,6 +334,7 @@ def run_folder(
                 config_version=cfg_version,
                 config=cfg,
                 workflow_id=workflow_id,
+                filename=path.name,
             )
 
             decision = analysis_result.get("decision") if isinstance(analysis_result, dict) else None

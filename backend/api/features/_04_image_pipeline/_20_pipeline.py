@@ -16,6 +16,9 @@ from backend.api.features._04_image_pipeline._30_steps._05_forensic_signals._00_
 from backend.api.features._04_image_pipeline._30_steps._06_metadata_analysis._00_step import (
     metadata_analysis_step,
 )
+from backend.api.features._04_image_pipeline._30_steps._07_model_inference._00_step import (
+    model_inference_step,
+)
 
 
 def run_image_pipeline(*, image_bytes: bytes, filename: str, content_type: str | None) -> dict:
@@ -31,6 +34,7 @@ def run_image_pipeline(*, image_bytes: bytes, filename: str, content_type: str |
         examination_tools_step,
         forensic_signals_step,
         metadata_analysis_step,
+        model_inference_step,
     ):
         start = time.perf_counter()
         out = step(image_bytes=image_bytes, filename=filename, content_type=content_type)

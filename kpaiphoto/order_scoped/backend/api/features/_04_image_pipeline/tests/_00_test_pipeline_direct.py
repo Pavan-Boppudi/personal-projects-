@@ -27,3 +27,4 @@ class TestPipelineDirect(unittest.TestCase):
         self.assertIn("examination_tools", step_names)
         self.assertIn("forensic_signals", step_names)
         self.assertIn("metadata_analysis", step_names)
+        self.assertIn("model_inference", step_names)

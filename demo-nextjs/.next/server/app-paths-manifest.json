@@ -1,3 +1,5 @@
 {
-  "/photo-forensics/page": "app/photo-forensics/page.js"
+  "/photo-forensics/page": "app/photo-forensics/page.js",
+  "/sdk-data/login/page": "app/sdk-data/login/page.js",
+  "/sdk-data/dashboard/page": "app/sdk-data/dashboard/page.js"
 }
