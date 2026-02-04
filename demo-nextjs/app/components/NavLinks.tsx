@@ -15,6 +15,9 @@ export default function NavLinks() {
       <Link href="/photo-forensics" className="nav-link">
         Photo Forensics
       </Link>
+      <Link href="/voice-forensics" className="nav-link">
+        Voice Forensics
+      </Link>
       <Link href="/sdk-data" className="nav-link">
         SDK Data
       </Link>
