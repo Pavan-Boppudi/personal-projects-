@@ -13,7 +13,7 @@ from dotenv import load_dotenv
 REPO_ROOT = Path(__file__).resolve().parents[3]
 load_dotenv(dotenv_path=REPO_ROOT / ".env")
 
-DATABASE_TYPE = os.getenv("DATABASE_TYPE", "sqlite").lower()
+DATABASE_TYPE = os.getenv("DATABASE_TYPE", "postgres").lower()
 DB_HOST = os.getenv("POSTGRES_HOST") or os.getenv("DB_HOST")
 DB_PORT = os.getenv("POSTGRES_PORT") or os.getenv("DB_PORT")
 DB_NAME = os.getenv("POSTGRES_DB") or os.getenv("DB_DATABASE")

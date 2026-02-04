@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 
 export async function GET(request: Request, { params }: { params: { dataset_id: string } }) {
-  const backendBaseUrl = process.env.API_BASE_URL ?? "http://localhost:8010";
+  const backendBaseUrl = process.env.API_BASE_URL ?? "https://kp-bio-demo.kreesalis.com";
   const url = new URL(request.url);
   const qs = url.searchParams.toString();
   const upstream = await fetch(`${backendBaseUrl}/v1/datasets/${params.dataset_id}/tree?${qs}`, {

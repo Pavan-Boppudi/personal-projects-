@@ -26,7 +26,7 @@ class Settings(BaseSettings):
 
     api_v1_prefix: str = Field(default="/v1", alias="API_V1_PREFIX")
     database_url: str = Field(
-        default=f"sqlite:///{(REPO_ROOT / 'backend/data/app.db').as_posix()}",
+        default="",
         alias="DATABASE_URL",
         description="SQLAlchemy database URL.",
     )
@@ -107,7 +107,7 @@ class Settings(BaseSettings):
     qdrant_collection: str = Field(default="kbio_vectors", alias="QDRANT_COLLECTION")
     qdrant_enabled: bool = Field(default=True, alias="QDRANT_ENABLED")
     admin_api_key: str | None = Field(default=None, alias="ADMIN_API_KEY")
-    database_type: str = Field(default="sqlite", alias="DATABASE_TYPE")
+    database_type: str = Field(default="postgres", alias="DATABASE_TYPE")
 
     @staticmethod
     def _normalize_secret(value: str | None) -> str | None:

@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 
 export async function POST(req: Request) {
-  const backendBaseUrl = process.env.API_BASE_URL ?? "http://localhost:8010";
+  const backendBaseUrl = process.env.API_BASE_URL ?? "https://kp-bio-demo.kreesalis.com";
 
   let formData: FormData;
   try {

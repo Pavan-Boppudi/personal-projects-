@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 
 export async function GET(_: Request, { params }: { params: { analysis_id: string } }) {
-  const backendBaseUrl = process.env.API_BASE_URL ?? "http://localhost:8010";
+  const backendBaseUrl = process.env.API_BASE_URL ?? "https://kp-bio-demo.kreesalis.com";
   const analysisId = params.analysis_id;
 
   const upstream = await fetch(`${backendBaseUrl}/v1/analyses/${analysisId}`, {

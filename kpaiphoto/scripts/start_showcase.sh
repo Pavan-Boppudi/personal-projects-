@@ -3,7 +3,7 @@ set -euo pipefail
 
 export PYTHONPATH="/app/order_scoped"
 export DATASETS_ROOT="/app/image_datasets"
-export API_BASE_URL="http://127.0.0.1:8010"
+export API_BASE_URL="https://kp-bio-demo.kreesalis.com"
 
 # Start backend
 uvicorn backend.main:app --host 0.0.0.0 --port 8010 &
