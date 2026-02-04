@@ -1,0 +1,38 @@
+# datasets / large artifacts
+image_datasets/
+logs/
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.npz
+*.npy
+*.pkl
+*.joblib
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# node / frontend
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+out/
+**/out/
+.vercel/
+**/.vercel/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# mac
+.DS_Store
+
+# misc
+*.log

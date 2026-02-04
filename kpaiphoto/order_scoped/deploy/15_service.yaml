@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ordered-backend
+  namespace: ordered-backend
+  labels:
+    app: ordered-backend
+spec:
+  selector:
+    app: ordered-backend
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+  type: ClusterIP

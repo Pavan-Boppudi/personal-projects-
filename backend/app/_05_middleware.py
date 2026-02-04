@@ -26,6 +26,7 @@ def register_middlewares(app: FastAPI, settings: Settings) -> None:
     async def _request_id_middleware(request: Request, call_next):
         request_id = request.headers.get(settings.request_id_header) or str(uuid4())
         set_request_id(request_id)
+        request.state.request_id = request_id
         response = await call_next(request)
         response.headers[settings.request_id_header] = request_id
         return response

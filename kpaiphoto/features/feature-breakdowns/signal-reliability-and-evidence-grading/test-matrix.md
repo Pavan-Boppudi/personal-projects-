@@ -1,0 +1,43 @@
+# Test Matrix: Signal Reliability and Evidence Grading (No-Ambiguity Policy)
+
+This file complements the per-user-story test cases in `us-*.md` with additional feature-specific and cross-cutting scenarios.
+
+## From Spec: Edge Cases
+
+- None explicitly listed in spec; add as product learns from incidents.
+
+## From Spec: Error Scenarios
+
+- None explicitly listed in spec; treat dependency failures as first-class.
+
+## Validation & Contract
+
+- **TM-CN-V01**: Rejects malformed inputs with stable error codes and remediation hints
+- **TM-CN-V02**: Backwards-compatible schema evolution (additive changes only within version)
+- **TM-CN-V03**: Deterministic outputs under pinned versions/config
+- **TM-CN-V04**: Bounded payload sizes and bounded field lengths
+
+## API / Integration
+
+- **TM-CN-A01**: Correct HTTP status mapping (400/401/403/404/409/413/415/429/5xx) per contract
+- **TM-CN-A02**: Idempotency behavior defined and tested for safe retries
+- **TM-CN-A03**: Rate limiting does not leak cross-tenant existence
+
+## UI / Accessibility
+
+- **TM-CN-U01**: Keyboard navigation covers all interactive elements
+- **TM-CN-U02**: Focus management correct on dialogs/overlays and error states
+- **TM-CN-U03**: Screen reader labels are meaningful (no unlabeled controls)
+- **TM-CN-U04**: Loading/empty/error states are accessible and informative
+
+## ML / Inference
+
+- **TM-CN-M01**: Model unavailable / timeout maps to safe behavior and stable error codes
+- **TM-CN-M02**: Model version and calibration version included in outputs
+- **TM-CN-M03**: Threshold changes are versioned and reproducible in investigations
+
+## Security / Abuse
+
+- **TM-CN-S01**: Tenant isolation enforced (no cross-tenant leaks via identifiers or timing)
+- **TM-CN-S02**: Injection attempts do not reach downstream stores unsanitized
+- **TM-CN-S03**: No sensitive data leaks via logs, error messages, or exports

@@ -6,6 +6,9 @@ from fastapi import APIRouter
 
 from ..features._01_health_check._00_router import router as health_router
 from ..features._02_readiness_check._00_router import router as ready_router
+from ..features._04_image_pipeline._00_router import router as image_pipeline_router
+from ..features._05_analysis_api._00_router import router as analysis_router
+from ..features._06_dataset_browser._00_router import router as dataset_router
 from ..features._10_orgs._00_router import router as orgs_router
 from ..features._11_workspaces._00_router import router as workspaces_router
 from ..features._12_api_keys._00_router import router as api_keys_router
@@ -53,6 +56,9 @@ v1_router = APIRouter()
 
 v1_router.include_router(health_router)
 v1_router.include_router(ready_router)
+v1_router.include_router(image_pipeline_router)
+v1_router.include_router(analysis_router)
+v1_router.include_router(dataset_router)
 v1_router.include_router(orgs_router)
 v1_router.include_router(workspaces_router)
 v1_router.include_router(api_keys_router)

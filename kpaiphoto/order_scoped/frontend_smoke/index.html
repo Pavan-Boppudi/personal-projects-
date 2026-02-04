@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kaidetect Smoke UI</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+        background: #0b1020;
+        color: #e9eefc;
+      }
+      main {
+        max-width: 820px;
+        margin: 48px auto;
+        padding: 0 16px;
+      }
+      .card {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        padding: 16px;
+      }
+      code {
+        background: rgba(0, 0, 0, 0.35);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 8px;
+        padding: 2px 6px;
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .pill {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-weight: 700;
+        background: rgba(77, 125, 255, 0.25);
+        border: 1px solid rgba(77, 125, 255, 0.45);
+      }
+      .pill.bad {
+        background: rgba(255, 77, 77, 0.2);
+        border: 1px solid rgba(255, 77, 77, 0.45);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Kaidetect Smoke UI</h1>
+      <p>This is a minimal frontend used only for Playwright smoke tests.</p>
+
+      <div class="card">
+        <div class="row">
+          <div>API health:</div>
+          <div id="status" class="pill">checking…</div>
+        </div>
+        <p style="opacity: 0.9">Expected: <code>GET http://localhost:8085/v1/health</code> returns <code>status=ok</code>.</p>
+      </div>
+    </main>
+
+    <script>
+      (async () => {
+        const el = document.getElementById("status");
+        try {
+          const resp = await fetch("http://127.0.0.1:8085/v1/health", { method: "GET" });
+          const data = await resp.json();
+          if (!resp.ok || data.status !== "ok") throw new Error("unexpected response");
+          el.textContent = "ok";
+          el.classList.remove("bad");
+        } catch (e) {
+          el.textContent = "error";
+          el.classList.add("bad");
+        }
+      })();
+    </script>
+  </body>
+</html>

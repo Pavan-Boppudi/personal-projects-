@@ -1,0 +1,86 @@
+# US-7: Enforce access controls and auditability
+
+**Feature**: Domain-Specific Fraud Checks (Quick Commerce + Documents)
+**Feature ID**: domain-specific-fraud-checks
+**Size**: S
+**Phase**: V2
+**Dependencies**: US-1
+
+## Description
+
+As a security/compliance stakeholder, I want access controls and audit logging for Domain-Specific Fraud Checks (Quick Commerce + Documents) so that usage is traceable and compliant.
+
+## Acceptance Criteria
+
+- [ ] Domain pack selection is explicit (based on provided context) with a safe fallback to "generic" mode.
+- [ ] Each enabled fraud check produces a signal with a clear name and notes.
+- [ ] Domain pack can be configured per tenant/workflow (enable/disable checks; set thresholds).
+- [ ] Supports: domain-specific ROI detection (e.g., likely expiry date region on packaging)
+- [ ] Supports: specialized checks (e.g., text/label consistency, defect insertion likelihood)
+- [ ] Errors are surfaced with stable error codes and remediation hints.
+
+## Technical Tasks
+
+- [ ] Implement RBAC/authorization checks for all sensitive endpoints/actions. (S)
+- [ ] Implement audit logging for config changes and sensitive reads/exports. (S)
+- [ ] Implement redaction/retention enforcement for stored artifacts and exports. (S)
+- [ ] Define/confirm public and internal contracts (schema/versioning). (XS)
+- [ ] Implement deterministic versioning for outputs and important decisions. (S)
+- [ ] Add structured logging with correlation IDs (request/analysis/case). (S)
+- [ ] Add unit tests for validation and deterministic behavior. (S)
+- [ ] Add integration tests for end-to-end behavior and key failure modes. (M)
+- [ ] Add/update documentation for operators and integrators (contract, configs, runbooks). (S)
+
+## Test Cases
+
+### Happy Path
+
+- **TC-001**: returns expected schema/outputs with required version fields
+- **TC-002**: is deterministic for the same inputs under pinned versions/config
+- **TC-003**: rejects invalid inputs with stable error code and remediation hint
+- **TC-004**: applies rate limits and returns 429 with retry guidance
+- **TC-005**: supports retries/idempotency without duplicating side effects (where applicable)
+- **TC-006**: enforces tenant scoping (no cross-tenant access)
+
+### Error Cases
+
+- **TC-007**: returns correct auth errors (401 vs 403) per auth state
+- **TC-008**: handles missing/optional inputs with documented defaults
+- **TC-009**: handles timeouts and dependency failures with safe fallback behavior
+- **TC-010**: emits structured logs with correlation IDs and no sensitive payloads
+- **TC-011**: emits metrics with safe tags (no PII / secrets)
+- **TC-012**: handles concurrency safely (no races, consistent status transitions)
+- **TC-013**: handles boundary values (large payloads, long strings, extreme numeric values)
+- **TC-014**: handles special characters and unicode safely in text fields
+
+### Edge Cases
+
+- **TC-015**: handles malformed JSON / invalid content types correctly (if applicable)
+- **TC-016**: maintains backward compatibility within the versioned contract (additive changes)
+- **TC-017**: prevents injection via validation and parameterized queries
+- **TC-018**: does not leak secrets via error messages, logs, or exports
+- **TC-019**: supports replay/regression testing via fixtures under pinned versions
+- **TC-020**: supports configuration rollbacks and reproducible investigations via version fields
+
+### Non-Functional
+
+- **TC-021**: behaves correctly under partial outages (degraded-but-safe behavior, no crashes)
+- **TC-022**: enforces bounded resource usage (no unbounded memory/CPU growth) under stress
+- **TC-023**: ensures outputs are bounded in size (arrays truncated and noted per contract)
+
+### Security / Abuse
+
+- **TC-024**: ensures enums use documented values only (no unexpected free-text)
+- **TC-025**: ensures timestamps/ids vary without affecting substantive determinism
+
+## Implementation Notes
+
+- Keep outputs deterministic for the same inputs under the same versions/config.
+- Prefer explicit applicability/"not applicable" semantics over silent omission.
+- Use stable error codes and avoid leaking sensitive internal details.
+
+## Related Stories
+
+- Blocks: None
+- Blocked By: US-1
+- Related: See `test-matrix.md` and the feature spec.

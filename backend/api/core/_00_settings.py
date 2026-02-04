@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-
+from functools import lru_cache
 from urllib.parse import unquote
 
 from pydantic import AliasChoices, Field, field_validator
@@ -77,6 +77,26 @@ class Settings(BaseSettings):
         alias="CORS_ALLOW_ORIGINS",
         description="CORS allowed origins.",
     )
+    # Storage
+    data_dir: str = Field(
+        default=str(REPO_ROOT / "backend" / "data"),
+        alias="DATA_DIR",
+        description="Base directory for persisted uploads and artifacts.",
+    )
+    # Intake limits
+    max_upload_bytes: int = Field(default=20 * 1024 * 1024, alias="MAX_UPLOAD_BYTES")
+    max_image_pixels: int = Field(default=24_000_000, alias="MAX_IMAGE_PIXELS")
+    max_image_dimension: int = Field(default=12_000, alias="MAX_IMAGE_DIMENSION")
+    max_context_bytes: int = Field(default=16 * 1024, alias="MAX_CONTEXT_BYTES")
+    # URL ingestion (high-risk surface area)
+    url_ingestion_enabled: bool = Field(default=True, alias="URL_INGESTION_ENABLED")
+    url_ingestion_max_bytes: int = Field(default=20 * 1024 * 1024, alias="URL_INGESTION_MAX_BYTES")
+    url_ingestion_max_redirects: int = Field(default=3, alias="URL_INGESTION_MAX_REDIRECTS")
+    url_ingestion_timeout_seconds: float = Field(default=5.0, alias="URL_INGESTION_TIMEOUT_SECONDS")
+    url_ingestion_https_only: bool = Field(default=True, alias="URL_INGESTION_HTTPS_ONLY")
+    url_ingestion_block_private_ips: bool = Field(default=True, alias="URL_INGESTION_BLOCK_PRIVATE_IPS")
+    # Analysis execution
+    analysis_execution_mode: str = Field(default="async", alias="ANALYSIS_EXECUTION_MODE")
     request_id_header: str = Field(
         default="X-Request-Id", alias="REQUEST_ID_HEADER"
     )
@@ -118,3 +138,8 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    return Settings()

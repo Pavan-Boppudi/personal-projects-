@@ -1,0 +1,37 @@
+# Combined container: backend + frontend for product showcase
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+# Install Node.js 20.x
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl gnupg ca-certificates \
+    && curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
+    && apt-get install -y --no-install-recommends nodejs \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Backend deps
+COPY order_scoped/backend/requirements.txt /app/order_scoped/backend/requirements.txt
+RUN pip install --no-cache-dir -r /app/order_scoped/backend/requirements.txt
+
+# Copy code
+COPY order_scoped /app/order_scoped
+COPY image_datasets /app/image_datasets
+
+# Build frontend
+WORKDIR /app/order_scoped/frontend
+RUN npm install --no-audit --no-fund \
+    && npm run build
+
+# Runtime
+WORKDIR /app/order_scoped
+COPY scripts/start_showcase.sh /app/scripts/start_showcase.sh
+RUN chmod +x /app/scripts/start_showcase.sh
+
+EXPOSE 8085 3005
+
+CMD ["/app/scripts/start_showcase.sh"]
