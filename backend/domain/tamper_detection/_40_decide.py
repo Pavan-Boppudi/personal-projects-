@@ -17,7 +17,6 @@ def decide_tamper(
     config: TamperDetectionConfig,
 ) -> dict:
     evidence_flags = _extract_evidence_flags(classical)
-    evidence_count = sum(1 for flag in evidence_flags.values() if flag)
 
     model_score, model_source = _best_model_score(model_results=model_results, tta_result=tta_result)
     model_positive = model_score is not None and model_score >= config.model_score_strong
@@ -28,14 +27,28 @@ def decide_tamper(
         localization_strong = True
 
     global_processing_likely = localization_details.get("global_processing_likely", False)
+    if global_processing_likely and not model_positive:
+        # Suppress global-processing indicators to reduce false positives on real images.
+        evidence_flags["double_jpeg"] = False
+        evidence_flags["resampling"] = False
+
+    evidence_count = sum(1 for flag in evidence_flags.values() if flag)
 
     label = "unknown"
     reason = "insufficient_evidence"
 
-    if localization_strong and evidence_count >= config.evidence_min_high:
+    if (
+        localization_strong
+        and evidence_count >= config.evidence_min_high
+        and (not global_processing_likely or model_positive)
+    ):
         label = "tamper_high"
         reason = "multi_signal_agreement"
-    elif localization_strong and evidence_count >= config.evidence_min_medium:
+    elif (
+        localization_strong
+        and evidence_count >= config.evidence_min_medium
+        and (not global_processing_likely or model_positive)
+    ):
         label = "tamper_medium"
         reason = "localization_plus_evidence"
     elif evidence_count >= config.evidence_min_high:

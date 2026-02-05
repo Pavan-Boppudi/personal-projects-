@@ -24,6 +24,7 @@ The app runs on https://kp-bio-demo.kreesalis.com and will send events to the ba
 
 ## Environment overrides
 
+- `KBIO_ENV_MODE` (`local` or `global`, default `global`)
 - `NEXT_PUBLIC_KBIO_API_BASE_URL` (default `https://kp-bio-demo.kreesalis.com`)
 - `NEXT_PUBLIC_KBIO_ORG_CODE` (default `11111111-1111-1111-1111-111111111111`)
 - `NEXT_PUBLIC_KBIO_WORKSPACE_CODE` (default `22222222-2222-2222-2222-222222222222`)

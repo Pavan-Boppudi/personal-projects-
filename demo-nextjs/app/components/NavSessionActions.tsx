@@ -21,10 +21,15 @@ const readSession = (): SessionState => {
 };
 
 export default function NavSessionActions() {
-  const [session, setSession] = useState<SessionState>(() => readSession());
+  const [session, setSession] = useState<SessionState>({
+    userId: null,
+    userUuid: null,
+    username: null
+  });
 
   useEffect(() => {
     const handleStorage = () => setSession(readSession());
+    handleStorage();
     window.addEventListener("storage", handleStorage);
     const interval = window.setInterval(handleStorage, 2000);
     return () => {
