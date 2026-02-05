@@ -14,11 +14,14 @@ export default function ContinuousAuthPage() {
               deterministic, configurable, and privacy gated.
             </p>
             <div className="hero-actions">
-              <Link className="btn primary" href="/sdk-data/demo">
-                Watch Live Payloads
-              </Link>
               <Link className="btn ghost" href="/sdk-data/features">
                 Feature Matrix
+              </Link>
+              <Link className="btn ghost" href="/sdk-data/session-identity">
+                Identity Model
+              </Link>
+              <Link className="btn primary" href="/sdk-data/continuous-auth">
+                Transmission Modes
               </Link>
             </div>
           </div>
@@ -134,14 +137,6 @@ export default function ContinuousAuthPage() {
           Use the live console to toggle critical actions, watch payloads stream,
           and verify session pulses increment on every send.
         </p>
-        <div className="hero-actions">
-          <Link className="btn primary" href="/sdk-data/demo">
-            Open Live Console
-          </Link>
-          <Link className="btn ghost" href="/sdk-data/session-identity">
-            Identity Model
-          </Link>
-        </div>
       </section>
     </div>
   );

@@ -13,8 +13,11 @@ export default function SessionIdentityPage() {
               session_pulse. Identity is explicit, never scraped from the DOM.
             </p>
             <div className="hero-actions">
-              <Link className="btn primary" href="/sdk-data/demo">
-                View Live Identity
+              <Link className="btn ghost" href="/sdk-data/features">
+                Feature Matrix
+              </Link>
+              <Link className="btn primary" href="/sdk-data/session-identity">
+                Identity Model
               </Link>
               <Link className="btn ghost" href="/sdk-data/continuous-auth">
                 Transmission Modes
@@ -123,9 +126,6 @@ export default function SessionIdentityPage() {
           transmission.
         </p>
         <div className="hero-actions">
-          <Link className="btn primary" href="/sdk-data/demo">
-            Open Live Console
-          </Link>
           <Link className="btn ghost" href="/sdk-data/features">
             Feature Matrix
           </Link>

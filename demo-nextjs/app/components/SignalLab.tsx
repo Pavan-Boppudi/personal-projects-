@@ -218,6 +218,57 @@ export default function SignalLab() {
   const hardware = deviceSignals.hardware || {};
   const navigatorSignals = deviceSignals.navigator || {};
   const webgl = deviceSignals.webgl || {};
+  const hardwareCpu = hardware.cpu || {};
+  const hardwareMemory = hardware.memory || {};
+  const hardwareDisplay = hardware.display || {};
+  const hardwareScreen = hardwareDisplay.screen || {};
+
+  const isEmptyValue = (value: unknown) => {
+    if (value === null || value === undefined) return true;
+    if (typeof value === "number") return !Number.isFinite(value);
+    if (typeof value === "string") return value.trim().length === 0;
+    return false;
+  };
+
+  const formatValue = (value: unknown) => {
+    if (isEmptyValue(value)) return null;
+    if (typeof value === "boolean") return value ? "✓" : "✗";
+    if (typeof value === "number") return String(value);
+    if (typeof value === "string") return value;
+    return null;
+  };
+
+  const hardwareRows = [
+    { label: "CPU cores", value: formatValue(hardwareCpu.hardware_concurrency) },
+    {
+      label: "Memory",
+      value: hardwareMemory.device_memory_gb ? `${hardwareMemory.device_memory_gb} GB` : null
+    },
+    {
+      label: "Screen",
+      value:
+        hardwareScreen.width && hardwareScreen.height
+          ? `${hardwareScreen.width}×${hardwareScreen.height}`
+          : null
+    },
+    {
+      label: "Pixel ratio",
+      value: formatValue(hardwareScreen.pixel_ratio ?? screen.pixel_ratio)
+    }
+  ].filter((row) => row.value !== null);
+
+  const browserRows = [
+    { label: "Platform", value: formatValue(navigatorSignals.platform) },
+    { label: "Language", value: formatValue(navigatorSignals.language) },
+    {
+      label: "Cookies",
+      value:
+        typeof navigatorSignals.cookies_enabled === "boolean"
+          ? formatValue(navigatorSignals.cookies_enabled)
+          : null
+    },
+    { label: "WebGL", value: formatValue(webgl.renderer) }
+  ].filter((row) => row.value !== null);
 
   const gestureValues = stats.gestures.slice(-20);
   const avgVelocity = averageNumber(gestureValues.map((item) => item[4] || 0));
@@ -504,43 +555,35 @@ export default function SignalLab() {
           <div className="lab-device-grid">
             <div className="lab-device-card">
               <h4>Hardware</h4>
-              <div className="lab-device-row">
-                <span>CPU cores</span>
-                <strong>{hardware.cores || "N/A"}</strong>
-              </div>
-              <div className="lab-device-row">
-                <span>Memory</span>
-                <strong>{hardware.memory ? `${hardware.memory} GB` : "N/A"}</strong>
-              </div>
-              <div className="lab-device-row">
-                <span>Screen</span>
-                <strong>
-                  {screen.width && screen.height ? `${screen.width}×${screen.height}` : "N/A"}
-                </strong>
-              </div>
-              <div className="lab-device-row">
-                <span>Pixel ratio</span>
-                <strong>{screen.pixel_ratio || "N/A"}</strong>
-              </div>
+              {hardwareRows.length ? (
+                hardwareRows.map((row) => (
+                  <div key={row.label} className="lab-device-row">
+                    <span>{row.label}</span>
+                    <strong>{row.value}</strong>
+                  </div>
+                ))
+              ) : (
+                <div className="lab-device-row">
+                  <span>Hardware</span>
+                  <strong>Unavailable</strong>
+                </div>
+              )}
             </div>
             <div className="lab-device-card">
               <h4>Browser</h4>
-              <div className="lab-device-row">
-                <span>Platform</span>
-                <strong>{navigatorSignals.platform || "N/A"}</strong>
-              </div>
-              <div className="lab-device-row">
-                <span>Language</span>
-                <strong>{navigatorSignals.language || "N/A"}</strong>
-              </div>
-              <div className="lab-device-row">
-                <span>Cookies</span>
-                <strong>{navigatorSignals.cookies_enabled ? "✓" : "✗"}</strong>
-              </div>
-              <div className="lab-device-row">
-                <span>WebGL</span>
-                <strong>{webgl.renderer || "N/A"}</strong>
-              </div>
+              {browserRows.length ? (
+                browserRows.map((row) => (
+                  <div key={row.label} className="lab-device-row">
+                    <span>{row.label}</span>
+                    <strong>{row.value}</strong>
+                  </div>
+                ))
+              ) : (
+                <div className="lab-device-row">
+                  <span>Browser</span>
+                  <strong>Unavailable</strong>
+                </div>
+              )}
             </div>
           </div>
         </div>

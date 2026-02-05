@@ -61,7 +61,7 @@ const CONFIG: KBioConfig = {
     continuousAuthDisabledRoutes: ["/login", "/signup", "/sdk-data/login", "/sdk-data/signup"],
     minKeyboardEventsForPulse: 20,
     minContinuousIntervalMs: 30000,
-    requireUserIdentity: true
+    requireUserIdentity: false
   },
   usernameSelectors: [
     { selector: 'input[name="username"]', url: "/sdk-data/login" },
@@ -88,6 +88,45 @@ const CONFIG: KBioConfig = {
   collectionDisabledRoutes: []
 };
 
+const SESSION_BROWSER_KEY = "kbio_browser_session";
+const SESSION_ID_KEY = "kbio_session_id";
+const SESSION_ID_BACKUP_KEY = "kbio_session_id_backup";
+const USERNAME_KEY = "kbio_username";
+
+const ensureSessionPersistence = () => {
+  if (typeof window === "undefined") return;
+  const sessionStore = window.sessionStorage;
+  const localStore = window.localStorage;
+
+  const browserSession = sessionStore.getItem(SESSION_BROWSER_KEY);
+  if (!browserSession) {
+    // New browser session: reset any persisted session-bound identity.
+    sessionStore.setItem(SESSION_BROWSER_KEY, `bs_${Date.now()}`);
+    localStore.removeItem(SESSION_ID_BACKUP_KEY);
+    localStore.removeItem(USERNAME_KEY);
+  }
+
+  const sessionId = sessionStore.getItem(SESSION_ID_KEY);
+  if (!sessionId) {
+    const backup = localStore.getItem(SESSION_ID_BACKUP_KEY);
+    if (backup) {
+      sessionStore.setItem(SESSION_ID_KEY, backup);
+    }
+  }
+};
+
 export function getSdk() {
-  return getClient() || initialize(CONFIG);
+  ensureSessionPersistence();
+  const client = getClient() || initialize(CONFIG);
+  try {
+    if (typeof window !== "undefined") {
+      const identity = client.getIdentity() as { session_id?: string };
+      if (identity?.session_id) {
+        window.localStorage.setItem(SESSION_ID_BACKUP_KEY, identity.session_id);
+      }
+    }
+  } catch {
+    // ignore persistence failures
+  }
+  return client;
 }

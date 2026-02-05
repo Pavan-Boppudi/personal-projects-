@@ -95,12 +95,12 @@ export default function LoginPage() {
               signals are buffered until the login action triggers a payload.
             </p>
             <div className="hero-actions">
-              <Link className="btn ghost" href="/sdk-data/continuous-auth">
-                Transmission Modes
-              </Link>
-              <Link className="btn ghost" href="/sdk-data/demo">
-                Live Console
-              </Link>
+              <span className="hero-signup-text">
+                <span className="hero-signup-label">Don't have an account?</span>
+                <Link className="hero-signup-link" href="/sdk-data/signup">
+                  Sign up
+                </Link>
+              </span>
             </div>
           </div>
           <div className="signal-stack">
@@ -198,12 +198,9 @@ export default function LoginPage() {
             )}
           </div>
           <div className="form-actions">
-            <button id="login-btn" className="btn primary" type="submit">
+            <button id="login-btn" className="btn ghost" type="submit">
               Login
             </button>
-            <Link className="btn ghost" href="/sdk-data/dashboard">
-              Skip to Dashboard
-            </Link>
           </div>
           {status !== "idle" ? (
             <div className="notice">

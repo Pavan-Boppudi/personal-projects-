@@ -14,9 +14,6 @@ export default function NetworkLocationPage() {
               enriched by the backend.
             </p>
             <div className="hero-actions">
-              <Link className="btn primary" href="/sdk-data/demo">
-                Open Live Console
-              </Link>
               <Link className="btn ghost" href="/sdk-data/features">
                 Feature Matrix
               </Link>
@@ -120,9 +117,6 @@ sdk.requestLocationAccess(); // prompts user`}</pre>
           location_alpha payload alongside network telemetry.
         </p>
         <div className="hero-actions">
-          <Link className="btn primary" href="/sdk-data/demo">
-            Open Live Console
-          </Link>
           <Link className="btn ghost" href="/sdk-data/device-fingerprint">
             Device Telemetry
           </Link>

@@ -83,8 +83,11 @@ export default function FeaturesPage() {
               </div>
             </div>
             <div className="hero-actions">
-              <Link className="btn primary" href="/sdk-data/demo">
-                Open Live Console
+              <Link className="btn primary" href="/sdk-data/features">
+                Feature Matrix
+              </Link>
+              <Link className="btn ghost" href="/sdk-data/session-identity">
+                Identity Model
               </Link>
               <Link className="btn ghost" href="/sdk-data/continuous-auth">
                 Transmission Modes
@@ -354,9 +357,6 @@ export default function FeaturesPage() {
           open the continuous authentication mode overview.
         </p>
         <div className="hero-actions">
-          <Link className="btn primary" href="/sdk-data/demo">
-            Launch Live Console
-          </Link>
           <Link className="btn ghost" href="/sdk-data/continuous-auth">
             Explore Modes
           </Link>

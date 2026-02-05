@@ -1,19 +1,33 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { getSdk } from "./lib/kbio";
 import SignalLab from "./components/SignalLab";
 
 export default function HomePage() {
+  const [deviceTail, setDeviceTail] = useState("------");
+
   useEffect(() => {
-    getSdk();
+    const sdk = getSdk();
+    const updateDeviceTail = () => {
+      const identity = sdk.getIdentity() as { device_id?: string };
+      const deviceId = identity.device_id || "";
+      if (!deviceId) return;
+      const tail = deviceId.includes("-")
+        ? deviceId.split("-").slice(-1)[0]
+        : deviceId.slice(-8);
+      if (tail) setDeviceTail(tail);
+    };
+    updateDeviceTail();
+    const interval = window.setInterval(updateDeviceTail, 1500);
+    return () => window.clearInterval(interval);
   }, []);
 
   return (
     <div className="page">
       <section className="hero home-hero">
-        <div className="signal-banner">KBIO IS WATCHING • DEVICE: C9827D57</div>
+        <div className="signal-banner">KBIO IS WATCHING • DEVICE: {deviceTail}</div>
         <div className="hero-grid">
           <div>
             <span className="badge">KBio SignalOS</span>
@@ -26,14 +40,23 @@ export default function HomePage() {
               passwords. No friction. Just you.
             </p>
             <div className="hero-actions">
-              <Link className="btn primary" href="/sdk-data/demo">
-                Open Intelligence Console
+              <Link className="btn primary" href="/deep-ai">
+                Deep AI
               </Link>
-              <Link className="btn ghost" href="/sdk-data/features">
-                Explore Biometric Lab
+              <Link className="btn ghost" href="/sdk-data">
+                SDK Data
               </Link>
               <Link className="btn ghost" href="/bot-detection">
                 Bot Detection
+              </Link>
+              <Link className="btn ghost" href="/sdk-data/features">
+                Feature Matrix
+              </Link>
+              <Link className="btn ghost" href="/sdk-data/session-identity">
+                Identity Model
+              </Link>
+              <Link className="btn ghost" href="/sdk-data/continuous-auth">
+                Transmission Modes
               </Link>
             </div>
           </div>
@@ -168,56 +191,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="section-head">
-          <div>
-            <span className="pill">Scenario Pages</span>
-            <h2>Test real workflows.</h2>
-          </div>
-        </div>
-        <div className="card-grid">
-          <div className="card">
-            <span className="tag">Login</span>
-            <h3>Single event auth</h3>
-            <p>Capture biometric context and send on login submit.</p>
-            <Link className="btn ghost" href="/sdk-data/login">
-              Open Login
-            </Link>
-          </div>
-          <div className="card">
-            <span className="tag">Signup</span>
-            <h3>Onboarding capture</h3>
-            <p>Observe new user behavior and verify payload integrity.</p>
-            <Link className="btn ghost" href="/sdk-data/signup">
-              Open Signup
-            </Link>
-          </div>
-          <div className="card">
-            <span className="tag">Dashboard</span>
-            <h3>Continuous auth</h3>
-            <p>Stay active and watch session pulses increment.</p>
-            <Link className="btn ghost" href="/sdk-data/dashboard">
-              Open Dashboard
-            </Link>
-          </div>
-          <div className="card">
-            <span className="tag">Transfer</span>
-            <h3>Hybrid mode</h3>
-            <p>Critical action payloads plus continuous monitoring.</p>
-            <Link className="btn ghost" href="/sdk-data/transfer">
-              Open Transfer
-            </Link>
-          </div>
-          <div className="card">
-            <span className="tag">Lab</span>
-            <h3>Signal lab</h3>
-            <p>Live keyboard and pointer capture with visual traces.</p>
-            <Link className="btn ghost" href="/sdk-data/lab">
-              Open Lab
-            </Link>
-          </div>
-        </div>
-      </section>
 
       <section className="section lab-section">
         <SignalLab />
@@ -230,9 +203,6 @@ export default function HomePage() {
           signal class in real time.
         </p>
         <div className="hero-actions">
-          <Link className="btn primary" href="/sdk-data/demo">
-            Open Live Console
-          </Link>
           <Link className="btn ghost" href="/sdk-data/features">
             View Feature Matrix
           </Link>

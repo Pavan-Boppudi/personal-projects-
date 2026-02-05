@@ -1110,9 +1110,6 @@ export default function DeepAiPage() {
               vectors and clusters, and emits explainable anomaly scores in milliseconds.
             </p>
             <div className="hero-actions">
-              <Link className="btn primary" href="/sdk-data/demo">
-                View Live Payloads
-              </Link>
               <Link className="btn ghost" href="/bot-detection">
                 Bot Detection Rules
               </Link>

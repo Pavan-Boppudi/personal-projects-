@@ -7,7 +7,13 @@ type GateProps = {
   children: ReactNode;
 };
 
-const PUBLIC_PATHS = new Set(["/sdk-data/login", "/sdk-data/signup"]);
+const PUBLIC_PATHS = new Set([
+  "/sdk-data/login",
+  "/sdk-data/signup",
+  "/sdk-data/features",
+  "/sdk-data/session-identity",
+  "/sdk-data/continuous-auth"
+]);
 
 export default function SdkSessionGate({ children }: GateProps) {
   const router = useRouter();
@@ -19,18 +25,7 @@ export default function SdkSessionGate({ children }: GateProps) {
       setAllowed(true);
       return;
     }
-    if (PUBLIC_PATHS.has(pathname)) {
-      setAllowed(true);
-      return;
-    }
-
-    const userId = window.localStorage.getItem("kbio_user_id");
-    const userUuid = window.localStorage.getItem("kbio_user_uuid");
-    if (!userId && !userUuid) {
-      setAllowed(false);
-      router.replace("/sdk-data/login");
-      return;
-    }
+    // SDK data pages are now public; no login gate.
     setAllowed(true);
   }, [pathname, router]);
 

@@ -59,9 +59,8 @@ export default function DashboardPage() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [cadenceLabel, setCadenceLabel] = useState("Every 30 seconds");
   const [minKeyboardLabel, setMinKeyboardLabel] = useState("20+ keyboard events");
-  const [pulseFilter, setPulseFilter] = useState<"all" | "critical" | "continuous">("all");
-  const listRef = useRef<HTMLDivElement>(null);
   const seededRef = useRef(false);
+  const storageKeyRef = useRef<string | null>(null);
 
   useEffect(() => {
     const sdk = getSdk();
@@ -69,6 +68,38 @@ export default function DashboardPage() {
     const minKeyboard = sdk.config?.transmission?.minKeyboardEventsForPulse ?? 20;
     setCadenceLabel(`Every ${Math.round(intervalMs / 1000)} seconds`);
     setMinKeyboardLabel(`${minKeyboard}+ keyboard events`);
+
+    const resolveStorageKey = () => {
+      const identity = sdk.getIdentity() as { session_id?: string };
+      const sessionId =
+        identity.session_id ||
+        window.sessionStorage.getItem("kbio_session_id") ||
+        window.localStorage.getItem("kbio_last_session_id") ||
+        "";
+      if (sessionId) {
+        storageKeyRef.current = `kbio_pulses:${sessionId}`;
+        window.localStorage.setItem("kbio_last_session_id", sessionId);
+      }
+    };
+
+    sdk.ready.then(() => {
+      resolveStorageKey();
+      const fallbackKey = storageKeyRef.current || "kbio_pulses:last";
+      const stored = window.localStorage.getItem(fallbackKey);
+      if (stored) {
+        try {
+          const parsed = JSON.parse(stored) as PulseEntry[];
+          if (Array.isArray(parsed) && parsed.length) {
+            setPulses(parsed);
+            if (!selectedId) {
+              setSelectedId(parsed[0].id);
+            }
+          }
+        } catch {
+          // ignore cache errors
+        }
+      }
+    });
 
     const unsubscribe = sdk.on((event) => {
       if (event.type === "telemetry") {
@@ -108,6 +139,12 @@ export default function DashboardPage() {
           if (!selectedId) {
             setSelectedId(entry.id);
           }
+          const key = storageKeyRef.current || (sessionId ? `kbio_pulses:${sessionId}` : null);
+          if (key) {
+            window.localStorage.setItem("kbio_last_session_id", sessionId);
+            window.localStorage.setItem(key, JSON.stringify(next.slice(0, 200)));
+            window.localStorage.setItem("kbio_pulses:last", JSON.stringify(next.slice(0, 200)));
+          }
           return next;
         });
         return;
@@ -124,8 +161,8 @@ export default function DashboardPage() {
           const decisionAtMs = Number.isFinite(Date.parse(event.timestamp))
             ? Date.parse(event.timestamp)
             : Date.now();
-          setPulses((prev) =>
-            prev.map((item) =>
+          setPulses((prev) => {
+            const next = prev.map((item) =>
               item.pulseKey === pulseKey
                 ? {
                     ...item,
@@ -134,26 +171,44 @@ export default function DashboardPage() {
                     decisionLatencyMs: Math.max(0, decisionAtMs - item.sentAtMs)
                   }
                 : item
-            )
-          );
+            );
+            const key = storageKeyRef.current;
+            if (key) {
+              window.localStorage.setItem(key, JSON.stringify(next.slice(0, 200)));
+              window.localStorage.setItem("kbio_pulses:last", JSON.stringify(next.slice(0, 200)));
+            }
+            return next;
+          });
           return;
         }
 
         if (event.name === "decision_skipped") {
-          setPulses((prev) =>
-            prev.map((item) =>
+          setPulses((prev) => {
+            const next = prev.map((item) =>
               item.pulseKey === pulseKey ? { ...item, decisionStatus: "missing_user" } : item
-            )
-          );
+            );
+            const key = storageKeyRef.current;
+            if (key) {
+              window.localStorage.setItem(key, JSON.stringify(next.slice(0, 200)));
+              window.localStorage.setItem("kbio_pulses:last", JSON.stringify(next.slice(0, 200)));
+            }
+            return next;
+          });
           return;
         }
 
         if (event.name === "decision_failed") {
-          setPulses((prev) =>
-            prev.map((item) =>
+          setPulses((prev) => {
+            const next = prev.map((item) =>
               item.pulseKey === pulseKey ? { ...item, decisionStatus: "error" } : item
-            )
-          );
+            );
+            const key = storageKeyRef.current;
+            if (key) {
+              window.localStorage.setItem(key, JSON.stringify(next.slice(0, 200)));
+              window.localStorage.setItem("kbio_pulses:last", JSON.stringify(next.slice(0, 200)));
+            }
+            return next;
+          });
         }
       }
     });
@@ -210,25 +265,17 @@ export default function DashboardPage() {
     [pulses, selectedId]
   );
 
-  const filteredPulses = useMemo(() => {
-    if (pulseFilter === "all") return pulses;
-    if (pulseFilter === "critical") {
-      return pulses.filter((entry) => entry.action || entry.mode === "single_event");
-    }
-    return pulses.filter((entry) => !entry.action && entry.mode !== "single_event");
-  }, [pulseFilter, pulses]);
-
   const healthStats = useMemo(() => {
-    const total = filteredPulses.length;
-    const ready = filteredPulses.filter((entry) => entry.decisionStatus === "ready").length;
-    const error = filteredPulses.filter((entry) => entry.decisionStatus === "error").length;
-    const missing = filteredPulses.filter((entry) => entry.decisionStatus === "missing_user").length;
+    const total = pulses.length;
+    const ready = pulses.filter((entry) => entry.decisionStatus === "ready").length;
+    const error = pulses.filter((entry) => entry.decisionStatus === "error").length;
+    const missing = pulses.filter((entry) => entry.decisionStatus === "missing_user").length;
     const pending = total - ready - error - missing;
-    const critical = filteredPulses.filter(
+    const critical = pulses.filter(
       (entry) => entry.action || entry.mode === "single_event"
     ).length;
     const continuous = total - critical;
-    const latencies = filteredPulses
+    const latencies = pulses
       .map((entry) => entry.decisionLatencyMs)
       .filter((value): value is number => typeof value === "number");
     const avgLatency = latencies.length
@@ -246,7 +293,7 @@ export default function DashboardPage() {
       avgLatency,
       successRate
     };
-  }, [filteredPulses]);
+  }, [pulses]);
 
   const activityStats = useMemo(() => {
     const totalPulses = pulses.length;
@@ -275,23 +322,18 @@ export default function DashboardPage() {
   }, [pulses]);
 
   useEffect(() => {
-    if (!filteredPulses.length) return;
-    if (!selectedId || !filteredPulses.some((entry) => entry.id === selectedId)) {
-      setSelectedId(filteredPulses[0].id);
+    if (!pulses.length) return;
+    if (!selectedId || !pulses.some((entry) => entry.id === selectedId)) {
+      setSelectedId(pulses[0].id);
     }
-  }, [filteredPulses, selectedId]);
-
-  useEffect(() => {
-    if (!listRef.current) return;
-    listRef.current.scrollTo({ top: 0, behavior: "smooth" });
-  }, [filteredPulses.length, pulseFilter]);
+  }, [pulses, selectedId]);
 
   const chartMax = Math.max(
     1,
-    ...filteredPulses.map((entry) => entry.keyboardCount + entry.mouseCount)
+    ...pulses.map((entry) => entry.keyboardCount + entry.mouseCount)
   );
 
-  const latestPulseId = filteredPulses[0]?.id;
+  const latestPulseId = pulses[0]?.id;
 
   return (
     <div className="page dashboard-page">
@@ -305,9 +347,6 @@ export default function DashboardPage() {
               response. Select a pulse to inspect the raw input and the full output payload.
             </p>
             <div className="hero-actions">
-              <Link className="btn primary" href="/sdk-data/demo">
-                Open Live Console
-              </Link>
               <Link className="btn ghost" href="/sdk-data/transfer">
                 Transfer Flow
               </Link>
@@ -420,7 +459,7 @@ export default function DashboardPage() {
             <h2>Live pulse graph.</h2>
           </div>
           <div className="pulse-sparkline">
-            {filteredPulses
+            {pulses
               .slice(0, 28)
               .map((entry) => (
                 <span
@@ -436,13 +475,13 @@ export default function DashboardPage() {
           </div>
         </div>
         <div className="pulse-chart">
-          {filteredPulses.length === 0 ? (
+          {pulses.length === 0 ? (
             <div className="card">
               <h3>No pulses yet</h3>
               <p>Stay on the page and keep typing/moving to generate continuous auth pulses.</p>
             </div>
           ) : (
-            filteredPulses
+            pulses
               .slice()
               .reverse()
               .map((entry) => {
@@ -505,100 +544,7 @@ export default function DashboardPage() {
         </div>
       </section>
 
-      <section className="section section-split">
-        <div className="panel">
-          <div className="decision-head">
-            <div>
-              <h2>Pulse stream</h2>
-              <p>Pick a pulse to inspect telemetry inputs and decision outputs.</p>
-              <span className="pulse-count">{filteredPulses.length} pulses captured</span>
-            </div>
-            <div className="pulse-filter">
-              <button
-                type="button"
-                className="pulse-filter-btn"
-                data-active={pulseFilter === "all"}
-                onClick={() => setPulseFilter("all")}
-              >
-                All
-              </button>
-              <button
-                type="button"
-                className="pulse-filter-btn"
-                data-active={pulseFilter === "critical"}
-                onClick={() => setPulseFilter("critical")}
-              >
-                Critical
-              </button>
-              <button
-                type="button"
-                className="pulse-filter-btn"
-                data-active={pulseFilter === "continuous"}
-                onClick={() => setPulseFilter("continuous")}
-              >
-                Continuous
-              </button>
-            </div>
-          </div>
-          <div className="pulse-list" ref={listRef}>
-            {filteredPulses.length === 0 ? (
-              <div className="notice">
-                <strong>Waiting for pulses</strong>
-                <p>Login and keep typing to send the next pulse.</p>
-              </div>
-            ) : (
-              filteredPulses.map((entry) => {
-                const isCritical = Boolean(entry.action || entry.mode === "single_event");
-                const latencyLabel =
-                  entry.decisionLatencyMs !== undefined
-                    ? `${entry.decisionLatencyMs} ms`
-                    : "Pending";
-                const status =
-                  entry.decisionStatus === "ready"
-                    ? "ready"
-                    : entry.decisionStatus === "error"
-                      ? "error"
-                      : entry.decisionStatus === "missing_user"
-                        ? "missing"
-                        : "loading";
-                return (
-                  <button
-                    key={entry.id}
-                    className="pulse-row"
-                    type="button"
-                    data-active={entry.id === selectedId}
-                    data-latest={entry.id === latestPulseId ? "true" : "false"}
-                    onClick={() => setSelectedId(entry.id)}
-                  >
-                    <div>
-                      <strong>Pulse {entry.pulse}</strong>
-                      <span>{entry.timestamp}</span>
-                      {isCritical ? (
-                        <span className="pulse-tag" data-critical="true">
-                          {entry.action || "critical"}
-                        </span>
-                      ) : (
-                        <span className="pulse-tag" data-critical="false">
-                          continuous
-                        </span>
-                      )}
-                    </div>
-                    <div className="pulse-meta">
-                      <span>{entry.mode || "continuous"}</span>
-                      <span>{entry.keyboardCount} keys</span>
-                      <span>{entry.mouseCount} gestures</span>
-                      <span>{latencyLabel}</span>
-                      <span className="status-pill" data-state={status}>
-                        {status}
-                      </span>
-                    </div>
-                  </button>
-                );
-              })
-            )}
-          </div>
-        </div>
-
+      <section className="section">
         <div className="panel">
           <h2>Selected pulse</h2>
           {selected ? (

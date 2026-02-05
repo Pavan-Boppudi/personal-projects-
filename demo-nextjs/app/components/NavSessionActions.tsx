@@ -51,18 +51,8 @@ export default function NavSessionActions() {
     session.username ||
     (session.userId ? `User ${session.userId}` : session.userUuid ? `User ${session.userUuid.slice(0, 8)}` : null);
   const isLoggedIn = Boolean(session.userId || session.userUuid);
-  const launchHref = isLoggedIn ? "/sdk-data/dashboard" : "/sdk-data/login";
-
   return (
     <div className="nav-actions">
-      {isLoggedIn ? (
-        <Link className="btn ghost" href="/sdk-data/demo">
-          Live Console
-        </Link>
-      ) : null}
-      <Link className="btn primary" href={launchHref}>
-        Launch Demo
-      </Link>
       {isLoggedIn ? (
         <div className="nav-session">
           <Link className="nav-session-pill" href="/sdk-data/dashboard">
@@ -77,9 +67,6 @@ export default function NavSessionActions() {
         <div className="nav-session">
           <Link className="btn ghost" href="/sdk-data/login">
             Login
-          </Link>
-          <Link className="btn ghost" href="/sdk-data/signup">
-            Sign up
           </Link>
         </div>
       )}

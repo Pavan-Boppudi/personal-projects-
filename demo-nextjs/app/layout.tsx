@@ -45,7 +45,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 <Link href="/sdk-data/features">Feature Matrix</Link>
                 <Link href="/sdk-data/session-identity">Identity Model</Link>
                 <Link href="/sdk-data/continuous-auth">Transmission Modes</Link>
-                <Link href="/sdk-data/demo">SDK Console</Link>
               </div>
               <div className="footer-meta">
                 <span>Built for security teams</span>

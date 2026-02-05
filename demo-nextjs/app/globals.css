@@ -597,6 +597,43 @@ button {
   margin-top: 24px;
 }
 
+.hero-signup-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, rgba(255, 122, 24, 0.18), rgba(255, 196, 145, 0.08));
+  border: 1px solid rgba(255, 140, 40, 0.35);
+  color: #f6efe8;
+  font-size: 0.95rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25), 0 0 24px rgba(255, 122, 24, 0.15);
+}
+
+.hero-signup-label {
+  color: #f6efe8;
+  font-weight: 500;
+}
+
+.hero-signup-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #ff9c2a, #ff6b2d);
+  color: #120b05;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 18px rgba(255, 122, 24, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-signup-link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 24px rgba(255, 122, 24, 0.45);
+}
+
 .hero-sparkline {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -3734,4 +3771,3 @@ details summary {
     padding: 26px;
   }
 }
-

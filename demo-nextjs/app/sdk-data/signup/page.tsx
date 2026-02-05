@@ -117,14 +117,7 @@ export default function SignupPage() {
               Collect behavioral biometrics before account creation and trigger a
               single-event payload when the form is submitted.
             </p>
-            <div className="hero-actions">
-              <Link className="btn ghost" href="/sdk-data/demo">
-                Live Console
-              </Link>
-              <Link className="btn ghost" href="/sdk-data/features">
-                Feature Matrix
-              </Link>
-            </div>
+            <div className="hero-actions" />
           </div>
           <div className="signal-stack">
             <div className="signal-card">

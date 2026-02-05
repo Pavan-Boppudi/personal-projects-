@@ -1,7 +1,6 @@
 import Link from "next/link";
 
 const SDK_PAGES = [
-  { href: "/sdk-data/demo", label: "Live SDK Console", desc: "Inspect real payloads and buffers." },
   { href: "/sdk-data/lab", label: "Signal Lab", desc: "Live keyboard + pointer traces." },
   { href: "/sdk-data/behavioral", label: "Behavioral Biometrics", desc: "Keyboard + pointer dynamics overview." },
   { href: "/sdk-data/device-fingerprint", label: "Device Fingerprint", desc: "Hardware + render probes." },
@@ -29,9 +28,6 @@ export default function SdkDataPage() {
               telemetry completeness.
             </p>
             <div className="hero-actions">
-              <Link className="btn primary" href="/sdk-data/demo">
-                Open Live Console
-              </Link>
               <Link className="btn ghost" href="/bot-detection">
                 Bot Detection Rules
               </Link>

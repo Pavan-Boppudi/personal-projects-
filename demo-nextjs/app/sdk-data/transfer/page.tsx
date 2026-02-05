@@ -19,9 +19,6 @@ export default function TransferPage() {
               action fires an immediate single-event payload.
             </p>
             <div className="hero-actions">
-              <Link className="btn ghost" href="/sdk-data/demo">
-                Live Console
-              </Link>
               <Link className="btn ghost" href="/sdk-data/continuous-auth">
                 Transmission Modes
               </Link>

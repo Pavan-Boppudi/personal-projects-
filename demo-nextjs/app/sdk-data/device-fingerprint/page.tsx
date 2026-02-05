@@ -14,9 +14,6 @@ export default function DeviceFingerprintPage() {
               exposing sensitive content.
             </p>
             <div className="hero-actions">
-              <Link className="btn primary" href="/sdk-data/demo">
-                View Live Device Payload
-              </Link>
               <Link className="btn ghost" href="/sdk-data/features">
                 Feature Matrix
               </Link>
@@ -97,9 +94,6 @@ export default function DeviceFingerprintPage() {
             or hashes to control payload size.
           </p>
           <div className="hero-actions">
-            <Link className="btn ghost" href="/sdk-data/demo">
-              Inspect Raw Payload
-            </Link>
           </div>
         </div>
         <pre className="code-block">{`deviceTelemetry: {
@@ -144,9 +138,6 @@ export default function DeviceFingerprintPage() {
           mode, probe timings, and suppression counters.
         </p>
         <div className="hero-actions">
-          <Link className="btn primary" href="/sdk-data/demo">
-            Open Live Console
-          </Link>
           <Link className="btn ghost" href="/sdk-data/network-location">
             Network + Location
           </Link>

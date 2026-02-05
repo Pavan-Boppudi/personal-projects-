@@ -13,9 +13,6 @@ export default function BehavioralPage() {
               features in compact tuples. No typed characters, no DOM values.
             </p>
             <div className="hero-actions">
-              <Link className="btn primary" href="/sdk-data/demo">
-                Watch Live Behavior
-              </Link>
               <Link className="btn ghost" href="/sdk-data/features">
                 Feature Matrix
               </Link>
@@ -115,9 +112,6 @@ export default function BehavioralPage() {
           into the payload viewer.
         </p>
         <div className="hero-actions">
-          <Link className="btn primary" href="/sdk-data/demo">
-            Open Live Console
-          </Link>
           <Link className="btn ghost" href="/sdk-data/continuous-auth">
             Transmission Modes
           </Link>
