@@ -61,6 +61,25 @@ RUN npm run build
 # --- Backend code ---
 WORKDIR /app
 COPY backend /app/backend
+RUN python - <<'PY'
+from pathlib import Path
+
+base = Path("/app/backend/domain/models/artifacts")
+if base.exists():
+    bad = []
+    prefix = b"version https://git-lfs.github.com/spec/"
+    for p in base.glob("*.joblib"):
+        try:
+            if p.read_bytes().startswith(prefix):
+                bad.append(str(p))
+        except FileNotFoundError:
+            continue
+    if bad:
+        raise SystemExit(
+            "LFS pointer files detected (run `git lfs pull` before build): "
+            + ", ".join(bad)
+        )
+PY
 RUN if [ -f /app/backend/.env ]; then cp /app/backend/.env /app/.env; fi
 
 # --- Runtime setup ---
