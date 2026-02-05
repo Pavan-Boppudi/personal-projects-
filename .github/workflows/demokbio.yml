@@ -18,13 +18,10 @@ env:
   ACR_NAME: kpclientapi
   REGISTRY_LOGIN_SERVER: kpclientapi.azurecr.io
   IMAGE_NAME: demokbio
-  RESOURCE_GROUP: kp-client-endpoint
 
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
-    env:
-      KUBECONFIG: ${{ secrets.KUBECONFIG }}
     
     steps:
     - uses: actions/checkout@v3
@@ -38,25 +35,6 @@ jobs:
         login-server: ${{ env.REGISTRY_LOGIN_SERVER }}
         username: kpclientapi
         password: 2LPWGt020TyuNknXcxEBvIHRjAjzXr0qdeSK0BEbyU+ACRBXrk6+
-    
-    - name: Create backend .env file
-      run: |
-        cat << 'EOF' > backend/.env
-        DB_HOST=ks-postgres-flex.postgres.database.azure.com
-        DB_PORT=5432
-        DB_DATABASE=kprotect_v2_dev
-        DB_USERNAME=kprotect_v2_dev_admin
-        DB_PASSWORD=A9x$4pT!eL7vQ#rC2mZ5uW8nY6sRf0
-        DB_SCHEMA=kbio
-        DB_USE_SSL=true
-        DB_POOL_MAX_SIZE=50
-        DB_POOL_MIN_SIZE=10
-        DB_POOL_TIMEOUT=30
-        DB_CONNECTION_TIMEOUT=30
-        API_HOST=0.0.0.0
-        API_PORT=8080
-        API_DEBUG=true
-        EOF
 
     - name: Build and push Docker image
       uses: docker/build-push-action@v4
@@ -70,38 +48,3 @@ jobs:
           ${{ env.REGISTRY_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}:latest
           ${{ env.REGISTRY_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
         no-cache: true
-
-    - name: Set up kubectl
-      if: ${{ env.KUBECONFIG != '' }}
-      uses: azure/setup-kubectl@v3
-
-    - name: Set kubeconfig context
-      if: ${{ env.KUBECONFIG != '' }}
-      uses: azure/k8s-set-context@v3
-      with:
-        method: kubeconfig
-        kubeconfig: ${{ env.KUBECONFIG }}
-
-    - name: Apply k8s manifests
-      if: ${{ env.KUBECONFIG != '' }}
-      run: kubectl apply -f k8s-demo-bio.yaml
-
-    - name: Roll out new image
-      if: ${{ env.KUBECONFIG != '' }}
-      run: |
-        kubectl -n kprotect-v2-dev set image deployment/kp-bio-demo \
-          kp-bio-demo-mono=${{ env.REGISTRY_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
-        kubectl -n kprotect-v2-dev rollout status deployment/kp-bio-demo --timeout=180s
-
-    - name: Smoke test
-      if: ${{ env.KUBECONFIG != '' }}
-      run: |
-        for i in {1..10}; do
-          if curl -fsS https://kp-bio-demo.kreesalis.com/v1/health > /dev/null; then
-            echo "Health check OK"
-            exit 0
-          fi
-          sleep 6
-        done
-        echo "Health check failed"
-        exit 1
