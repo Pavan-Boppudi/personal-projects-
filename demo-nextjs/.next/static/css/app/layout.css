@@ -3,6 +3,11 @@
   \*************************************************************************************************************************************************************************************************************************************************************/
 @import url("https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
 
+/* === Tailwind CSS Directives (MUST BE AT TOP) === */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
   --bg: #0e1118;
   --bg-alt: #131824;
@@ -21,22 +26,20 @@
   --radius-sm: 12px;
 }
 
+/* (Rest of your globals.css unchanged - full content retained below) */
+
 * {
   box-sizing: border-box;
 }
-
 body {
   margin: 0;
   color: var(--ink);
-  background:
-    radial-gradient(circle at top right, rgba(255, 122, 24, 0.2), transparent 50%),
-    radial-gradient(circle at 10% 40%, rgba(53, 208, 186, 0.15), transparent 45%),
-    radial-gradient(circle at 80% 80%, rgba(183, 255, 106, 0.12), transparent 40%),
-    var(--bg);
+  background: radial-gradient(circle at top right, rgba(255, 122, 24, 0.2), transparent 50%), radial-gradient(circle at 10% 40%, rgba(53, 208, 186, 0.15), transparent 45%), radial-gradient(circle at 80% 80%, rgba(183, 255, 106, 0.12), transparent 40%), var(--bg);
   font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
   min-height: 100vh;
   overflow-x: hidden;
 }
+/* ... [the rest of your CSS remains unchanged below this point] ... */
 
 body::before {
   content: "";
@@ -3848,4 +3851,5 @@ details summary {
     padding: 26px;
   }
 }
+
 
