@@ -31,6 +31,36 @@ spec:
           value: "8080"
         - name: NEXT_PUBLIC_KBIO_API_BASE_URL
           value: "https://kp-bio-demo.kreesalis.com"
+        - name: DATABASE_TYPE
+          value: "postgresql"
+        - name: DB_HOST
+          value: "ks-postgres-flex.postgres.database.azure.com"
+        - name: DB_PORT
+          value: "5432"
+        - name: DB_DATABASE
+          value: "kprotect_v2_dev"
+        - name: DB_USERNAME
+          value: "kprotect_v2_dev_admin"
+        - name: DB_PASSWORD
+          value: "A9x$4pT!eL7vQ%23rC2mZ5uW8nY6sRf0"
+        - name: DB_USE_SSL
+          value: "true"
+        - name: DB_ADMIN_USERNAME
+          value: "kprotect_v2_dev_admin"
+        - name: DB_ADMIN_PASSWORD
+          value: "A9x$4pT!eL7vQ#rC2mZ5uW8nY6sRf0"
+        - name: POSTGRES_POOL_SIZE
+          value: "5"
+        - name: POSTGRES_MAX_OVERFLOW
+          value: "0"
+        - name: QDRANT_ENABLED
+          value: "true"
+        - name: QDRANT_URL
+          value: "https://48d45fac-610b-4d57-98fb-f46328b46fca.europe-west3-0.gcp.cloud.qdrant.io"
+        - name: QDRANT_API_KEY
+          value: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3MiOiJtIn0.Ti1vot9AKwxt5pJNnpP6dkvN11_pBUxlox2qBDbXaYY"
+        - name: QDRANT_COLLECTION
+          value: "kbio_vectors"
         readinessProbe:
           exec:
             command:
