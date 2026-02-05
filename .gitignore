@@ -45,6 +45,8 @@ logs/
 # --- Misc ---
 data/
 *.db
+.env
+.env.*
 
 # --- Project Specific ---
 # Allow demo Next.js data required for builds
