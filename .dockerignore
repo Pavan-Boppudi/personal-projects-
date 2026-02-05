@@ -18,5 +18,3 @@ backend/data
 backend/tests/__pycache__
 docs/.DS_Store
 .DS_Store
-.env
-.env.*
