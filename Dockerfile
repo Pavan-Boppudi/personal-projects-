@@ -3,7 +3,10 @@ FROM python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    NEXT_TELEMETRY_DISABLED=1
+    NEXT_TELEMETRY_DISABLED=1 \
+    NPM_CONFIG_FETCH_RETRIES=5 \
+    NPM_CONFIG_FETCH_RETRY_MINTIMEOUT=20000 \
+    NPM_CONFIG_FETCH_RETRY_MAXTIMEOUT=120000
 
 # Install system dependencies and Node.js.
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -30,7 +33,7 @@ COPY sdk-js/package.json sdk-js/package-lock.json* ./sdk-js/
 WORKDIR /app/sdk-js
 RUN npm ci --ignore-scripts
 COPY sdk-js /app/sdk-js
-RUN npm run build
+RUN npm run build && npm pack --silent
 
 # --- Frontend deps + build ---
 WORKDIR /app
@@ -52,6 +55,7 @@ ENV NEXT_PUBLIC_KBIO_API_BASE_URL=$NEXT_PUBLIC_KBIO_API_BASE_URL \
 
 COPY demo-nextjs /app/demo-nextjs
 RUN rm -f /app/demo-nextjs/.env.local
+RUN SDK_TGZ=$(ls /app/sdk-js/*.tgz | head -n 1) && npm install --no-audit --no-fund "$SDK_TGZ"
 RUN npm run build
 
 # --- Backend code ---

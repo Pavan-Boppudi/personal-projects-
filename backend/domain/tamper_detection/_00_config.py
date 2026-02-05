@@ -72,7 +72,7 @@ class TamperDetectionConfig:
     stability_max_range: float = 0.45
 
     # Localization / evidence thresholds.
-    localization_hotspot_strong: float = 0.03
+    localization_hotspot_strong: float = 0.08
     region_score_strong: float = 0.45
     evidence_min_high: int = 2
     evidence_min_medium: int = 1
@@ -81,9 +81,9 @@ class TamperDetectionConfig:
     model_score_low: float = 0.35
 
     jpeg_grid_positive: float = 0.25
-    double_jpeg_positive: float = 0.22
+    double_jpeg_positive: float = 0.7
     resample_positive: float = 0.26
-    copy_move_positive: float = 0.08
+    copy_move_positive: float = 0.5
 
     global_processing_area_ratio: float = 0.35
 
