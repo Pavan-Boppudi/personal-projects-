@@ -755,10 +755,10 @@ function PipelineResultTables({ pipelineResult }: { pipelineResult: any }) {
                     end: row.end,
                     text: row.text,
                     emotion: row.emotion?.label || "",
-                    confidence: typeof row.emotion?.confidence === "number"
-                      ? row.emotion.confidence.toFixed(2)
+confidence: typeof row.emotion?.confidence === "number"
+                      ? `${Math.round(row.emotion.confidence * 100)}%`
                       : row.emotion?.confidence !== undefined && row.emotion?.confidence !== null
-                        ? Number(row.emotion.confidence).toFixed(2)
+                        ? `${Math.round(Number(row.emotion.confidence) * 100)}%`
                         : "",
                   }))}
                   columns={emotionCols}
