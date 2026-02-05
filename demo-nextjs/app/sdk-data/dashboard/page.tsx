@@ -22,6 +22,8 @@ type PulseEntry = {
   decisionLatencyMs?: number;
 };
 
+const asDecisionStatus = (value: PulseEntry["decisionStatus"]): PulseEntry["decisionStatus"] => value;
+
 function prettyJson(payload: Record<string, unknown> | null): string {
   if (!payload) return "";
   return JSON.stringify(payload, null, 2);
@@ -167,7 +169,7 @@ export default function DashboardPage() {
                 ? {
                     ...item,
                     decision: response,
-                    decisionStatus: "ready",
+                    decisionStatus: asDecisionStatus("ready"),
                     decisionLatencyMs: Math.max(0, decisionAtMs - item.sentAtMs)
                   }
                 : item
@@ -185,7 +187,9 @@ export default function DashboardPage() {
         if (event.name === "decision_skipped") {
           setPulses((prev) => {
             const next = prev.map((item) =>
-              item.pulseKey === pulseKey ? { ...item, decisionStatus: "missing_user" } : item
+              item.pulseKey === pulseKey
+                ? { ...item, decisionStatus: asDecisionStatus("missing_user") }
+                : item
             );
             const key = storageKeyRef.current;
             if (key) {
@@ -200,7 +204,7 @@ export default function DashboardPage() {
         if (event.name === "decision_failed") {
           setPulses((prev) => {
             const next = prev.map((item) =>
-              item.pulseKey === pulseKey ? { ...item, decisionStatus: "error" } : item
+              item.pulseKey === pulseKey ? { ...item, decisionStatus: asDecisionStatus("error") } : item
             );
             const key = storageKeyRef.current;
             if (key) {
