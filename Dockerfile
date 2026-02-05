@@ -39,7 +39,7 @@ RUN npm run build && npm pack --silent
 WORKDIR /app
 COPY demo-nextjs/package.json demo-nextjs/package-lock.json* ./demo-nextjs/
 WORKDIR /app/demo-nextjs
-RUN npm ci
+RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
 
 ARG NEXT_PUBLIC_KBIO_API_BASE_URL=https://kp-bio-demo.kreesalis.com
 ARG NEXT_PUBLIC_KBIO_ORG_CODE=11111111-1111-1111-1111-111111111111
