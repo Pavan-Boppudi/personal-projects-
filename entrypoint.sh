@@ -29,8 +29,10 @@ if [ "${KBIO_ENV_MODE}" = "local" ]; then
   DATABASE_TYPE="${DATABASE_TYPE:-sqlite}"
   DATABASE_URL="${DATABASE_URL:-sqlite:////app/backend/data/app.db}"
   SQLITE_FOREIGN_KEYS="${SQLITE_FOREIGN_KEYS:-true}"
+  export NEXT_PUBLIC_KBIO_API_BASE_URL DATABASE_TYPE DATABASE_URL SQLITE_FOREIGN_KEYS
 elif [ "${KBIO_ENV_MODE}" = "global" ]; then
   NEXT_PUBLIC_KBIO_API_BASE_URL="${NEXT_PUBLIC_KBIO_API_BASE_URL:-https://kp-bio-demo.kreesalis.com}"
+  export NEXT_PUBLIC_KBIO_API_BASE_URL
 fi
 
 {
