@@ -190,7 +190,7 @@ const CustomGraphTooltip = ({ active, payload, label, emotions }: any) => {
       <div style={{ marginTop: ".35em", color, fontWeight: 700, fontSize: "0.8em" }}>
         <span style={{ fontWeight: 800 }}>Emotion:</span> {emotion.charAt(0).toUpperCase() + emotion.slice(1)}
         <br />
-        <span style={{ fontWeight: 800 }}>Confidence:</span> {value !== null ? value : "--"}
+        <span style={{ fontWeight: 800 }}>Confidence:</span> {value !== null ? `${Math.round(value * 100)}%` : "--"}
       </div>
     </div>
   );
