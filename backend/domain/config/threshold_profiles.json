@@ -1,14 +1,23 @@
 {
   "profiles": {
     "ai_generated": {
-      "review_threshold": 0.58,
-      "block_threshold": 0.72,
+      "review_threshold": 0.56,
+      "block_threshold": 0.69,
       "model_weight": 0.88,
       "rule_overrides": {
         "ELA_MAX_HIGH_V1": {
-          "disabled": true
+          "_MIN_ELA_MAX": 22.0
         },
         "JPEG_QUALITY_HIGH_V1": {
+          "_MIN_QUALITY": 97
+        },
+        "META_LOW_PROVENANCE_V1": {
+          "disabled": true
+        },
+        "NOISE_INCONSISTENT_V1": {
+          "disabled": true
+        },
+        "COPY_MOVE_DOUBLE_JPEG_PROXY_V1": {
           "disabled": true
         }
       }
@@ -17,7 +26,23 @@
       "review_threshold": 0.5,
       "block_threshold": 0.65,
       "model_weight": 0.6,
-      "rule_overrides": {}
+      "rule_overrides": {
+        "ELA_MAX_HIGH_V1": {
+          "disabled": true
+        },
+        "JPEG_QUALITY_HIGH_V1": {
+          "disabled": true
+        },
+        "META_LOW_PROVENANCE_V1": {
+          "disabled": true
+        },
+        "NOISE_INCONSISTENT_V1": {
+          "disabled": true
+        },
+        "COPY_MOVE_DOUBLE_JPEG_PROXY_V1": {
+          "disabled": true
+        }
+      }
     },
     "photo_of_photo": {
       "review_threshold": 0.75,
@@ -28,6 +53,15 @@
           "disabled": true
         },
         "JPEG_QUALITY_HIGH_V1": {
+          "disabled": true
+        },
+        "META_LOW_PROVENANCE_V1": {
+          "disabled": true
+        },
+        "NOISE_INCONSISTENT_V1": {
+          "disabled": true
+        },
+        "COPY_MOVE_DOUBLE_JPEG_PROXY_V1": {
           "disabled": true
         }
       }

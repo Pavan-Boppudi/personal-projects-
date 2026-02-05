@@ -14,6 +14,7 @@ fi
 BACKEND_HOST="${API_HOST:-0.0.0.0}"
 BACKEND_PORT="${API_PORT:-8080}"
 FRONTEND_PORT="${PORT:-3000}"
+KBIO_ENV_MODE="${KBIO_ENV_MODE:-global}"
 
 escape_js() {
   printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'
@@ -21,6 +22,17 @@ escape_js() {
 
 ENV_JS_PATH="/app/demo-nextjs/public/env.js"
 mkdir -p "$(dirname "${ENV_JS_PATH}")"
+
+# Allow a single flag to switch demo between local and global targets.
+if [ "${KBIO_ENV_MODE}" = "local" ]; then
+  NEXT_PUBLIC_KBIO_API_BASE_URL="http://localhost:${BACKEND_PORT}"
+  DATABASE_TYPE="${DATABASE_TYPE:-sqlite}"
+  DATABASE_URL="${DATABASE_URL:-sqlite:////app/backend/data/app.db}"
+  SQLITE_FOREIGN_KEYS="${SQLITE_FOREIGN_KEYS:-true}"
+elif [ "${KBIO_ENV_MODE}" = "global" ]; then
+  NEXT_PUBLIC_KBIO_API_BASE_URL="${NEXT_PUBLIC_KBIO_API_BASE_URL:-https://kp-bio-demo.kreesalis.com}"
+fi
+
 {
   echo "window.__KBIO_ENV = window.__KBIO_ENV || {};"
   if [ -n "${NEXT_PUBLIC_KBIO_API_BASE_URL:-}" ]; then

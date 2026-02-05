@@ -17,7 +17,7 @@ spec:
       - name: acr-auth
       containers:
       - name: kp-bio-demo-mono
-        image: kpclientapi.azurecr.io/demokbio:latest
+        image: kpclientapi.azurecr.io/demokbio:2cecd2383dd0c5ecbc986d5e59a8fcf987790593
         imagePullPolicy: Always
         ports:
         - containerPort: 3000
