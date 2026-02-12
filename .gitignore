@@ -53,3 +53,9 @@ data/
 
 # Image Datasets
 kpaiphoto/image_datasets
+
+# Environment Variables
+.env
+.env.*
+*.env
+*.env.*
